@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useDatabase, IS_STATIC, resolveUllekhaLinks, resolveAshtadhyayiRefs } from '../db/database';
 import { generateLakaraForms, generateKrutForms, LAKARA_ENUM, KRUT_ENUM, UPASARGA_LIST } from '../utils/dhatuEngine';
+import { hyphenateDevanagariText, hyphenateDevanagariHtml } from '../utils/devanagariHyphenate';
 
 // Reading-size control (A-/A+): scales the document root's font-size, since the
 // whole stylesheet is built on rem units — restored to the default on unmount
@@ -1629,13 +1630,13 @@ function CommentaryContent({ content }) {
                             <p
                                 key={idx}
                                 className="commentary-para rte-output"
-                                dangerouslySetInnerHTML={{ __html: resolved }}
+                                dangerouslySetInnerHTML={{ __html: hyphenateDevanagariHtml(resolved) }}
                             />
                         );
                     }
                     return (
                         <p key={idx} className="commentary-para" style={{ whiteSpace: 'pre-wrap' }}>
-                            {resolved}
+                            {hyphenateDevanagariText(resolved)}
                         </p>
                     );
                 })}
@@ -1648,7 +1649,7 @@ function CommentaryContent({ content }) {
     if (parsed.type === 'sandhi') return <HeaderedTable headers={parsed.headers} rows={parsed.rows} />;
     if (parsed.type === 'grammar') return <GrammarTable rows={parsed.rows} />;
     if (parsed.type === 'dhatu') return <DhatuTables header={parsed.header} tables={parsed.tables} dhatus={parsed.dhatus} />;
-    return <div className="commentary-text" style={{ whiteSpace: 'pre-wrap' }}>{content}</div>;
+    return <div className="commentary-text" style={{ whiteSpace: 'pre-wrap' }}>{hyphenateDevanagariText(String(content))}</div>;
 }
 
 function ParaCommentaryContent({ paragraphs, content }) {
@@ -1681,7 +1682,7 @@ function ParaCommentaryContent({ paragraphs, content }) {
                         <div key={idx} className="para-block" style={{ marginBottom: '1.25rem' }}>
                             <div
                                 className="para-bhashya-text commentary-para rte-output"
-                                dangerouslySetInnerHTML={{ __html: resolveRichText(bhashyaText.replace(/\n/g, '<br />')) }}
+                                dangerouslySetInnerHTML={{ __html: hyphenateDevanagariHtml(resolveRichText(bhashyaText.replace(/\n/g, '<br />'))) }}
                             />
                             {hasTeeka && (
                                 <div className="para-teeka-wrapper" style={{ marginTop: '0.4rem', marginLeft: '0.2rem' }}>
@@ -1717,7 +1718,7 @@ function ParaCommentaryContent({ paragraphs, content }) {
                                                 fontSize: '0.98rem',
                                                 lineHeight: '1.7'
                                             }}
-                                            dangerouslySetInnerHTML={{ __html: resolveRichText(p.teeka.replace(/\n/g, '<br />')) }}
+                                            dangerouslySetInnerHTML={{ __html: hyphenateDevanagariHtml(resolveRichText(p.teeka.replace(/\n/g, '<br />'))) }}
                                         />
                                     )}
                                 </div>
