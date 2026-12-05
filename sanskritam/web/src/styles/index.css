@@ -3015,7 +3015,9 @@ body.header-collapsed .mm-index {
   background: var(--card-background-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  /* No overflow:hidden here — it would clip position:sticky on the header
+     below to this pane's own (content-sized) box instead of the viewport.
+     Corners are rounded directly on the header/content edges instead. */
 }
 
 .mm-pane-header {
@@ -3034,6 +3036,17 @@ body.header-collapsed .mm-index {
   font-weight: 600;
   text-align: left;
   transition: var(--transition-fast);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  /* Stays pinned just below the sticky verse card while its own content
+     scrolls past, so edit/save on a long block never needs scrolling back
+     up to find; naturally handed off to the next pane's header in turn. */
+  position: sticky;
+  top: var(--pane-sticky-top, 64px);
+  z-index: 30;
+}
+
+.mm-pane-header-collapsed {
+  border-radius: var(--radius-md);
 }
 
 .mm-pane-header:hover {
@@ -3052,7 +3065,8 @@ body.header-collapsed .mm-index {
 }
 
 .mm-pane-content {
-  padding: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   font-family: var(--font-sanskrit);
   font-size: 1.267rem;
   line-height: 1.9;
@@ -3185,6 +3199,37 @@ body.header-collapsed .mm-index {
 }
 
 .mm-edit-btn:hover {
+  opacity: 1;
+  background: rgba(0,0,0,0.08);
+}
+
+/* Save/Cancel shown in the (sticky) pane header itself while editing, so
+   they stay reachable without scrolling down a long block to find them */
+.mm-pane-header-save {
+  font-size: 0.907rem;
+  font-weight: 700;
+  color: var(--color-maroon-dark);
+  background: rgba(255,255,255,0.45);
+  cursor: pointer;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.mm-pane-header-save:hover {
+  background: rgba(255,255,255,0.7);
+}
+
+.mm-pane-header-cancel {
+  font-size: 0.907rem;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.mm-pane-header-cancel:hover {
   opacity: 1;
   background: rgba(0,0,0,0.08);
 }

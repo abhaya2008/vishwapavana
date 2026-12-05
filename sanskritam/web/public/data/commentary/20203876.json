@@ -4,7 +4,7 @@
     "chapter_id": 7779,
     "verse_number": "८.३.८१",
     "content_sanskrit": "भीरोः स्थानम्",
-    "padaccheda": "भीरोः । स्थानम्",
+    "padaccheda": "भीरोः। स्थानम्",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,21 +25,21 @@
       "verse_id": 20203876,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "भीरुशब्दात् स्थानस्य सस्य मूर्धन्यः स्यात्समासे । भीरुष्ठानम् । असमासे तु । भीरोः स्थानम् ॥"
+      "content": "भीरुशब्दात् स्थानस्य सस्य मूर्धन्यः स्यात्समासे। भीरुष्ठानम्। असमासे तु। भीरोः स्थानम्॥"
     },
     {
       "id": 3,
       "verse_id": 20203876,
       "commentary_type": "बालमनोरमा",
       "author": "वासुदेवदीक्षितः",
-      "content": "<<भीरोः स्थानम्>> - भीरोः स्थानम् ।"
+      "content": "<<भीरोः स्थानम्>> - भीरोः स्थानम्।"
     },
     {
       "id": 4,
       "verse_id": 20203876,
       "commentary_type": "तत्त्वबोधिनी",
       "author": "ज्ञानेन्द्रसरस्वती",
-      "content": "<<भीरोः स्थानम्>> - भीरोः स्थानमिति । विसर्जनीयव्यवधानेऽपि षत्वप्राप्तिरस्ति ।"
+      "content": "<<भीरोः स्थानम्>> - भीरोः स्थानमिति। विसर्जनीयव्यवधानेऽपि षत्वप्राप्तिरस्ति।"
     },
     {
       "id": 5,
@@ -53,21 +53,21 @@
       "verse_id": 20203876,
       "commentary_type": "पदमञ्जरी",
       "author": "हरदत्तः",
-      "content": "भीरो स्थानमिति । पूर्ववत्सम्बुद्ध्यन्तम्, षष्ठ।ल्न्तं वा ।'समासे' ङ्गलिभीरुभ्यां सङ्गस्थानेऽ इत्युच्यमाने भ्यामित्यधिकं प्राप्नोति, तस्माद्योगविभागः ॥"
+      "content": "भीरो स्थानमिति। पूर्ववत्सम्बुद्ध्यन्तम्, षष्ठ।ल्न्तं वा।'समासे' ङ्गलिभीरुभ्यां सङ्गस्थानेऽ इत्युच्यमाने भ्यामित्यधिकं प्राप्नोति, तस्माद्योगविभागः॥"
     },
     {
       "id": 7,
       "verse_id": 20203876,
       "commentary_type": "प्रक्रियासर्वस्वम्",
       "author": "नारायणभट्टः",
-      "content": "भीरुष्ठानम् ॥"
+      "content": "भीरुष्ठानम्॥"
     },
     {
       "id": 8,
       "verse_id": 20203876,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "ष् is substituted for the स् of स्थानम् when preceded by भीरु in a compound.\nThus भीरुष्ठानम् ॥ The word compound is understood here also; otherwise भीरो स्थानं पश्य ॥"
+      "content": "ष् is substituted for the स् of स्थानम् when preceded by भीरु in a compound.\nThus भीरुष्ठानम्॥ The word compound is understood here also; otherwise भीरो स्थानं पश्य॥"
     },
     {
       "id": 9,

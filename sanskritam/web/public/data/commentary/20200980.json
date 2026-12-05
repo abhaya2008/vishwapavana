@@ -4,7 +4,7 @@
     "chapter_id": 7759,
     "verse_number": "३.३.२४",
     "content_sanskrit": "श्रिणीभुवोऽनुपसर्गे",
-    "padaccheda": "श्रि-णी-भुवः । अनुपसर्गे",
+    "padaccheda": "श्रि-णी-भुवः। अनुपसर्गे",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,14 +25,14 @@
       "verse_id": 20200980,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "श्रायः । नायः । भावः । अनुपसर्गै किम् । प्रश्रयः । प्रणयः । प्रभवः । कथं प्रभावो राज्ञ इति । प्रकृष्टो भाव इति प्रादिसमासः । कथं राज्ञो नय इति । बाहुलकात् ॥"
+      "content": "श्रायः। नायः। भावः। अनुपसर्गै किम्। प्रश्रयः। प्रणयः। प्रभवः। कथं प्रभावो राज्ञ इति। प्रकृष्टो भाव इति प्रादिसमासः। कथं राज्ञो नय इति। बाहुलकात्॥"
     },
     {
       "id": 3,
       "verse_id": 20200980,
       "commentary_type": "तत्त्वबोधिनी",
       "author": "ज्ञानेन्द्रसरस्वती",
-      "content": "<<श्रिणीभुवोऽनुपसर्गे>> - राज्ञो नय इति । णीञ् प्रापणे इत्यस्मादचो यत् ।"
+      "content": "<<श्रिणीभुवोऽनुपसर्गे>> - राज्ञो नय इति। णीञ् प्रापणे इत्यस्मादचो यत्।"
     },
     {
       "id": 4,
@@ -46,21 +46,21 @@
       "verse_id": 20200980,
       "commentary_type": "प्रक्रियासर्वस्वम्",
       "author": "नारायणभट्टः",
-      "content": "श्रायः । नायः । भावः । सोपसर्गे प्रश्रयः । प्रणयः । <karika>भोजस्तु नीभुवोर्वेति प्राह तेन नयो भवः । भुवो व्यनुप्रेषु च वा विभावविभवादयः ॥ १५२ ॥</karika>"
+      "content": "श्रायः। नायः। भावः। सोपसर्गे प्रश्रयः। प्रणयः। <karika>भोजस्तु नीभुवोर्वेति प्राह तेन नयो भवः। भुवो व्यनुप्रेषु च वा विभावविभवादयः॥ १५२॥</karika>"
     },
     {
       "id": 6,
       "verse_id": 20200980,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "The affix घञ् comes after the roots 1. शृ 'to go to' 2. नी 'to lead' 3. भू 'to be' when not in composition with an उपसर्ग ।\nThis debars the affix अच् [[3.3.56]]. As श्रायः 'shelter', नायः 'a means', भावः 'a condition'.\n\nBut with <i>upasargas</i>, we have प्रश्रयः 'respect', प्रणयः 'love'; प्रभवः 'source'.\n\nHow do we explain the form प्रभाव in प्रभावो राज्ञः 'the splendour of the king'? Here the word प्रभाव is not made from the compound root प्रभू + घञ्, but by compounding प्र with भाव by the rules of <i>samasa</i>, meaning 'excellent condition'.\n\nHow do you explain the form नय in नयो राज्ञः ? Here the root नी has taken the affix अच् diversely by [[3.3.113]]."
+      "content": "The affix घञ् comes after the roots 1. शृ 'to go to' 2. नी 'to lead' 3. भू 'to be' when not in composition with an उपसर्ग।\nThis debars the affix अच् [[3.3.56]]. As श्रायः 'shelter', नायः 'a means', भावः 'a condition'.\n\nBut with <i>upasargas</i>, we have प्रश्रयः 'respect', प्रणयः 'love'; प्रभवः 'source'.\n\nHow do we explain the form प्रभाव in प्रभावो राज्ञः 'the splendour of the king'? Here the word प्रभाव is not made from the compound root प्रभू + घञ्, but by compounding प्र with भाव by the rules of <i>samasa</i>, meaning 'excellent condition'.\n\nHow do you explain the form नय in नयो राज्ञः ? Here the root नी has taken the affix अच् diversely by [[3.3.113]]."
     },
     {
       "id": 7,
       "verse_id": 20200980,
       "commentary_type": "English Summary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "The affix घञ् comes after the roots 1. शृ 'to go to' 2. नी 'to lead' 3. भू 'to be' when not in composition with an उपसर्ग ।"
+      "content": "The affix घञ् comes after the roots 1. शृ 'to go to' 2. नी 'to lead' 3. भू 'to be' when not in composition with an उपसर्ग।"
     },
     {
       "id": 8,

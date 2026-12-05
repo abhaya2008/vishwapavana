@@ -4,7 +4,7 @@
     "chapter_id": 7779,
     "verse_number": "८.३.९६",
     "content_sanskrit": "विकुशमिपरिभ्यः स्थलम्",
-    "padaccheda": "वि-कु-शमि-परिभ्यः । स्थलम्",
+    "padaccheda": "वि-कु-शमि-परिभ्यः। स्थलम्",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,7 +25,7 @@
       "verse_id": 20203891,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "एभ्यः स्थलस्य सस्य षः स्यात् । विष्ठलम् । कुष्ठलम् । शमिष्ठलम् । परिष्ठलम् ॥"
+      "content": "एभ्यः स्थलस्य सस्य षः स्यात्। विष्ठलम्। कुष्ठलम्। शमिष्ठलम्। परिष्ठलम्॥"
     },
     {
       "id": 3,
@@ -39,21 +39,21 @@
       "verse_id": 20203891,
       "commentary_type": "पदमञ्जरी",
       "author": "हरदत्तः",
-      "content": "वि, कु, परि - इत्येतेषाम्'कुगतिप्रादयः'  इति समासः, शमीशशब्दस्य तु षष्ठीसमासः,'ङ्यापोः संज्ञाच्छन्दसोर्बहुलम्'  इति ह्रस्वत्वम् । सूत्रे ह्रस्वोच्चारणे ह्रस्वपक्ष एव षत्वं यथा स्यात् । तेन प्रयोगे बहुलवचनाद्यदा ह्रस्वत्वं न भवति, तदा षत्वमपि न भवति ॥"
+      "content": "वि, कु, परि - इत्येतेषाम्'कुगतिप्रादयः'  इति समासः, शमीशशब्दस्य तु षष्ठीसमासः,'ङ्यापोः संज्ञाच्छन्दसोर्बहुलम्'  इति ह्रस्वत्वम्। सूत्रे ह्रस्वोच्चारणे ह्रस्वपक्ष एव षत्वं यथा स्यात्। तेन प्रयोगे बहुलवचनाद्यदा ह्रस्वत्वं न भवति, तदा षत्वमपि न भवति॥"
     },
     {
       "id": 5,
       "verse_id": 20203891,
       "commentary_type": "प्रक्रियासर्वस्वम्",
       "author": "नारायणभट्टः",
-      "content": "विष्ठलम् । कुष्ठलम् । शामिष्ठलं तदधःस्थलम् । परिष्ठलम् । 'ङ्यापोः' (६-३-६३) इति शम्या ह्रस्वः ।।"
+      "content": "विष्ठलम्। कुष्ठलम्। शामिष्ठलं तदधःस्थलम्। परिष्ठलम्। 'ङ्यापोः' (६-३-६३) इति शम्या ह्रस्वः।।"
     },
     {
       "id": 6,
       "verse_id": 20203891,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "ष् is substituted for the स् of स्थल after वि , कु , शमि  and परि।\nThus विष्ठलम्, कुष्ठलम्, शमिष्ठलम् and परिष्टलम् ॥ The word वि, कु and परि are compounded under [[2.2.18]]; the word शमी forms a genitive by [[6.3.63]]. In the aphorism the word शमि is shown with a short इ, indicating thereby that when the इ is not shortened, the cerebral change does not take place; as शमीस्थलम्"
+      "content": "ष् is substituted for the स् of स्थल after वि , कु , शमि  and परि।\nThus विष्ठलम्, कुष्ठलम्, शमिष्ठलम् and परिष्टलम्॥ The word वि, कु and परि are compounded under [[2.2.18]]; the word शमी forms a genitive by [[6.3.63]]. In the aphorism the word शमि is shown with a short इ, indicating thereby that when the इ is not shortened, the cerebral change does not take place; as शमीस्थलम्"
     },
     {
       "id": 7,
@@ -67,7 +67,7 @@
       "verse_id": 20203891,
       "commentary_type": "काव्यप्रयोगाः",
       "author": "",
-      "content": "शयानां कु-ष्ठले तारां (भट्टिकाव्यम् 9.84) — `मि- कु.शमि` इत्यादिना पत्वम् ।"
+      "content": "शयानां कु-ष्ठले तारां (भट्टिकाव्यम् 9.84) — `मि- कु.शमि` इत्यादिना पत्वम्।"
     }
   ]
 }

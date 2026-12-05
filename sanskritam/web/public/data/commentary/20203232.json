@@ -4,7 +4,7 @@
     "chapter_id": 7773,
     "verse_number": "७.१.५७",
     "content_sanskrit": "गोः पादान्ते",
-    "padaccheda": "गोः । पादान्ते",
+    "padaccheda": "गोः। पादान्ते",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,7 +25,7 @@
       "verse_id": 20203232,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "विद्मा हि त्वा गोपतिं शूर गोनाम् (वि॒द्मा हि त्वा॒ गोप॑तिं शूर॒ गोना॑म्) । पादान्ते किम् । गवां शता पृक्षयामेषु (गवां॑ श॒ता पृ॒क्षयामेषु) । पादान्तेऽपि क्वचिन्न । छन्दसि सर्वेषां वैकल्पिकत्वात् । विराजं गोपतिं गवाम् (वि॒राजं॒ गोप॑तिं॒ गवा॑म्) ॥"
+      "content": "विद्मा हि त्वा गोपतिं शूर गोनाम् (वि॒द्मा हि त्वा॒ गोप॑तिं शूर॒ गोना॑म्)। पादान्ते किम्। गवां शता पृक्षयामेषु (गवां॑ श॒ता पृ॒क्षयामेषु)। पादान्तेऽपि क्वचिन्न। छन्दसि सर्वेषां वैकल्पिकत्वात्। विराजं गोपतिं गवाम् (वि॒राजं॒ गोप॑तिं॒ गवा॑म्)॥"
     },
     {
       "id": 3,
@@ -39,28 +39,28 @@
       "verse_id": 20203232,
       "commentary_type": "पदमञ्जरी",
       "author": "हरदत्तः",
-      "content": "च्छन्दसि इत्यधिकारदृक्पादस्यै ग्रहणम्, श्लोकपादस्येत्याह - ऋक्पादान्त इति ॥"
+      "content": "च्छन्दसि इत्यधिकारदृक्पादस्यै ग्रहणम्, श्लोकपादस्येत्याह - ऋक्पादान्त इति॥"
     },
     {
       "id": 5,
       "verse_id": 20203232,
       "commentary_type": "प्रक्रियासर्वस्वम्",
       "author": "नारायणभट्टः",
-      "content": "ऋक् पादान्ते गोर्नुट् स्यात् । गोपति शूरगोनाम् । अपादान्ते न । गवां गोत्रम् । छन्दसि विधीनां विकल्पात् पादान्तेऽपि क्वचिन्न । विराजं गोपति गवाम् ।"
+      "content": "ऋक् पादान्ते गोर्नुट् स्यात्। गोपति शूरगोनाम्। अपादान्ते न। गवां गोत्रम्। छन्दसि विधीनां विकल्पात् पादान्तेऽपि क्वचिन्न। विराजं गोपति गवाम्।"
     },
     {
       "id": 6,
       "verse_id": 20203232,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "After गो when standing at the end of a ऋक् verse, the augment न् comes before the Genitive 6th-Case plural आम् ।\nAs विद्माहि त्वा सत्पतिं शूरगोनाम्; but गवां गोत्रमुदसृजो यदङ्गिरः in the beginning of a <i>Pada</i>. \"All rules have exceptions in the Vedas\" is an established maxim, so at the end of a <i>Pada</i>, sometimes this rule does not apply, as हन्तारं शत्रूणां कृधि विराजं गोपतिं गवाम् ॥"
+      "content": "After गो when standing at the end of a ऋक् verse, the augment न् comes before the Genitive 6th-Case plural आम्।\nAs विद्माहि त्वा सत्पतिं शूरगोनाम्; but गवां गोत्रमुदसृजो यदङ्गिरः in the beginning of a <i>Pada</i>. \"All rules have exceptions in the Vedas\" is an established maxim, so at the end of a <i>Pada</i>, sometimes this rule does not apply, as हन्तारं शत्रूणां कृधि विराजं गोपतिं गवाम्॥"
     },
     {
       "id": 7,
       "verse_id": 20203232,
       "commentary_type": "English Summary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "After गो when standing at the end of a ऋक् verse, the augment न् comes before the Genitive 6th-Case plural आम् ।"
+      "content": "After गो when standing at the end of a ऋक् verse, the augment न् comes before the Genitive 6th-Case plural आम्।"
     },
     {
       "id": 8,
