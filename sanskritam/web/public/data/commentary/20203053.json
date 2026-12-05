@@ -4,7 +4,7 @@
     "chapter_id": 7772,
     "verse_number": "६.४.५३",
     "content_sanskrit": "जनिता मन्त्रे",
-    "padaccheda": "जनिता । मन्त्रे",
+    "padaccheda": "जनिता। मन्त्रे",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,7 +25,7 @@
       "verse_id": 20203053,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "इडादौ तृचि णिलोपो निपात्यते । यो नः पिता जनिता (यो नः॑ पि॒ता ज॑नि॒ता) ॥"
+      "content": "इडादौ तृचि णिलोपो निपात्यते। यो नः पिता जनिता (यो नः॑ पि॒ता ज॑नि॒ता)॥"
     },
     {
       "id": 3,
@@ -39,21 +39,21 @@
       "verse_id": 20203053,
       "commentary_type": "प्रक्रियासर्वस्वम्",
       "author": "नारायणभट्टः",
-      "content": "जनयतेर्णिलोपो निपात्यते । यो नः पिता जनिता ।"
+      "content": "जनयतेर्णिलोपो निपात्यते। यो नः पिता जनिता।"
     },
     {
       "id": 5,
       "verse_id": 20203053,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "In a मन्त्र the word जनिता is formed irregularly by the elision of णि before the affix तृ with the augment इट् ।\nThus यो नः पिता जनिता ॥ Otherwise जनयिता in secular literature. It is an exception to [[6.4.51]]."
+      "content": "In a मन्त्र the word जनिता is formed irregularly by the elision of णि before the affix तृ with the augment इट्।\nThus यो नः पिता जनिता॥ Otherwise जनयिता in secular literature. It is an exception to [[6.4.51]]."
     },
     {
       "id": 6,
       "verse_id": 20203053,
       "commentary_type": "English Summary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "In a मन्त्र the word जनिता is formed irregularly by the elision of णि before the affix तृ with the augment इट् ।"
+      "content": "In a मन्त्र the word जनिता is formed irregularly by the elision of णि before the affix तृ with the augment इट्।"
     }
   ]
 }

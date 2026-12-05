@@ -4,7 +4,7 @@
     "chapter_id": 7768,
     "verse_number": "५.४.१४२",
     "content_sanskrit": "छन्दसि च",
-    "padaccheda": "छन्दसि । च",
+    "padaccheda": "छन्दसि। च",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,7 +25,7 @@
       "verse_id": 20202421,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "दन्तस्य दतृशब्दः स्याद्बहुव्रीहौ । उभयतोदतः प्रतिगृह्णाति ॥"
+      "content": "दन्तस्य दतृशब्दः स्याद्बहुव्रीहौ। उभयतोदतः प्रतिगृह्णाति॥"
     },
     {
       "id": 3,
@@ -39,14 +39,14 @@
       "verse_id": 20202421,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "For दन्त is substituted दत् in the छन्दस् (Vedas) when final in a बहुव्रीहि समास ।\nThus पत्रदन्तमालभेत, उभयदत आलभेत ॥"
+      "content": "For दन्त is substituted दत् in the छन्दस् (Vedas) when final in a बहुव्रीहि समास।\nThus पत्रदन्तमालभेत, उभयदत आलभेत॥"
     },
     {
       "id": 5,
       "verse_id": 20202421,
       "commentary_type": "English Summary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "For दन्त is substituted दत् in the छन्दस् (Vedas) when final in a बहुव्रीहि समास ।"
+      "content": "For दन्त is substituted दत् in the छन्दस् (Vedas) when final in a बहुव्रीहि समास।"
     }
   ]
 }

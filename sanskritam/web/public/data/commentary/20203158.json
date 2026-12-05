@@ -4,7 +4,7 @@
     "chapter_id": 7772,
     "verse_number": "६.४.१५८",
     "content_sanskrit": "बहोर्लोपो भू च बहोः",
-    "padaccheda": "बहोः । लोपः । भू । च । बहोः",
+    "padaccheda": "बहोः। लोपः। भू। च। बहोः",
     "anvaya": "",
     "meaning_sanskrit": "",
     "meaning_english": "",
@@ -25,7 +25,7 @@
       "verse_id": 20203158,
       "commentary_type": "सिद्धान्तकौमुदी",
       "author": "भट्टोजिदीक्षितः",
-      "content": "बहोः परयोरिमेयसोर्लोपः स्याद्बहोश्च भूरादेशः । भूमा । भूयान् ॥"
+      "content": "बहोः परयोरिमेयसोर्लोपः स्याद्बहोश्च भूरादेशः। भूमा। भूयान्॥"
     },
     {
       "id": 3,
@@ -39,7 +39,7 @@
       "verse_id": 20203158,
       "commentary_type": "बालमनोरमा",
       "author": "वासुदेवदीक्षितः",
-      "content": "<<बहोर्लोपो भू च बहोः>> - बहोर्लोपः । 'भू' इति लुप्तप्रथमाकम् । इष्ठेयमेयस्स्वित्यनुवृत्तम् । तत्र इष्ठन उत्तरसूत्रे कार्यान्तरविधानादिह तस्य न संबन्धः । तदाह — बहोः परयोरिति ।आदेः परस्ये॑ति प्रत्ययोरादिलोपः । भूमेति । बहुत्वमित्यर्थः । बहुशब्दात्पृथ्वादिमनिचि प्रकृतेर्भूभावः, प्रत्ययादैरिकारस्य लोपश्च भूयानिति । अयमनयोरतिशयेन बहुरित्यर्थः । वैपुल्यवाचकाद्बहुशब्दादीयसुनि प्रकृतेर्भभावः, प्रत्ययादेरिकारस्य लोपश्च । भूभावस्याभीयत्वेना.ञसिद्धत्वादोर्गुणो न भवति ।"
+      "content": "<<बहोर्लोपो भू च बहोः>> - बहोर्लोपः। 'भू' इति लुप्तप्रथमाकम्। इष्ठेयमेयस्स्वित्यनुवृत्तम्। तत्र इष्ठन उत्तरसूत्रे कार्यान्तरविधानादिह तस्य न संबन्धः। तदाह — बहोः परयोरिति।आदेः परस्ये॑ति प्रत्ययोरादिलोपः। भूमेति। बहुत्वमित्यर्थः। बहुशब्दात्पृथ्वादिमनिचि प्रकृतेर्भूभावः, प्रत्ययादैरिकारस्य लोपश्च भूयानिति। अयमनयोरतिशयेन बहुरित्यर्थः। वैपुल्यवाचकाद्बहुशब्दादीयसुनि प्रकृतेर्भभावः, प्रत्ययादेरिकारस्य लोपश्च। भूभावस्याभीयत्वेना.ञसिद्धत्वादोर्गुणो न भवति।"
     },
     {
       "id": 5,
@@ -53,14 +53,14 @@
       "verse_id": 20203158,
       "commentary_type": "पदमञ्जरी",
       "author": "हरदत्तः",
-      "content": "भूयानिति । आदेः परस्य इत्यादेर्लोपः । अन्यथा हीति । यदि पुनः बहोः इति नोच्येत, ततो यथा लोपः प्रत्ययानां भवति, तथा भूभावोऽपि तेषामेव स्यात् । पर्यायेण तत्र लोप आदेर्भूभावः सर्वस्य शक्यते  एवक्तुम् पृथग्निर्द्देशात्प्रत्ययानां न भविष्यति, अन्यथा भूलोपौ बहोः इति व्रूयात् । एवं च कृत्वा उतरपदभूम्नि इति निर्द्देश उपपद्यत इति ॥"
+      "content": "भूयानिति। आदेः परस्य इत्यादेर्लोपः। अन्यथा हीति। यदि पुनः बहोः इति नोच्येत, ततो यथा लोपः प्रत्ययानां भवति, तथा भूभावोऽपि तेषामेव स्यात्। पर्यायेण तत्र लोप आदेर्भूभावः सर्वस्य शक्यते  एवक्तुम् पृथग्निर्द्देशात्प्रत्ययानां न भविष्यति, अन्यथा भूलोपौ बहोः इति व्रूयात्। एवं च कृत्वा उतरपदभूम्नि इति निर्द्देश उपपद्यत इति॥"
     },
     {
       "id": 7,
       "verse_id": 20203158,
       "commentary_type": "English Commentary (S.C. Vasu)",
       "author": "S.C. Vasu",
-      "content": "The इ and ई of these affixes (इमन् and ईयस्) are elided after बहु , and for बहु is substituted भू।\nThus भूयान्, भूमा ॥ In the case of इष्ठ, the following rule 159 will apply. Under [[1.1.54]] and [[1.1.67]], बहोः being in the Ablative, the first letter of the succeeding term is elided, viz. इ or ई; in this case. बहु belongs to <i>Prithvadi</i> class and takes इमन् affix. [[5.1.122]] The repetition of बहोः is for the sake of pointing out the <i>sthani</i>, for which the word भू is to be substituted : otherwise  भू would have replaced these affixes."
+      "content": "The इ and ई of these affixes (इमन् and ईयस्) are elided after बहु , and for बहु is substituted भू।\nThus भूयान्, भूमा॥ In the case of इष्ठ, the following rule 159 will apply. Under [[1.1.54]] and [[1.1.67]], बहोः being in the Ablative, the first letter of the succeeding term is elided, viz. इ or ई; in this case. बहु belongs to <i>Prithvadi</i> class and takes इमन् affix. [[5.1.122]] The repetition of बहोः is for the sake of pointing out the <i>sthani</i>, for which the word भू is to be substituted : otherwise  भू would have replaced these affixes."
     },
     {
       "id": 8,

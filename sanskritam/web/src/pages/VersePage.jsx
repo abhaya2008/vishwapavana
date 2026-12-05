@@ -2335,7 +2335,7 @@ ${wrapper.innerHTML}
                                                     <>
                                                         {visible.map((pada, i) => (
                                                             <div key={i}>
-                                                                {pada}{(collapsed || i < visible.length - 1) ? ' ।' : ''}
+                                                                {pada}{(collapsed || i < visible.length - 1) ? '।' : ''}
                                                             </div>
                                                         ))}
                                                         {isLong && (
