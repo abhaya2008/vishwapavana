@@ -2457,7 +2457,8 @@ body.header-collapsed .sticky-verse-container {
   box-shadow: var(--shadow-md);
 }
 
-/* Top row of the verse card: back-to-text, verse number, utility icons */
+/* Top row of the verse card: back-to-text, utility icons (verse number now
+   sits beside the shloka text itself, see .verse-text-cols) */
 .verse-card-toprow {
   display: flex;
   align-items: center;
@@ -2511,7 +2512,26 @@ body.header-collapsed .sticky-verse-container {
   background: var(--title-card-color);
 }
 
-/* Verse Number Badge - inline circle in the top row */
+/* Reading-size control (A-/A+), grouped with the other top-row icon buttons */
+.font-size-control {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding-right: 0.2rem;
+  margin-right: 0.1rem;
+  border-right: 1px solid var(--border-color);
+}
+
+.font-size-btn {
+  width: auto !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0 0.4rem;
+  font-size: 0.867rem !important;
+  font-family: var(--font-english);
+  font-weight: 700;
+}
+
+/* Verse Number Badge - sits beside the shloka text, see .verse-text-cols */
 .verse-badge-sticky {
   background: var(--color-maroon);
   color: #FFF0D1;
@@ -2526,6 +2546,17 @@ body.header-collapsed .sticky-verse-container {
   font-weight: 600;
   border: 2px solid var(--color-gold);
   flex-shrink: 0;
+}
+
+/* Two-column pairing of the verse-number badge (right-aligned in its own
+   column) and the shloka text (left-aligned), side by side instead of
+   stacked, to keep the card's vertical footprint small */
+.verse-text-cols {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+  min-width: 0;
 }
 
 /* Verse text flanked by prev/next arrows, like sanskritam.world's reader */
@@ -2567,6 +2598,7 @@ body.header-collapsed .sticky-verse-container {
 .verse-text-sticky {
   flex: 1;
   min-width: 0;
+  text-align: left;
   font-family: var(--font-sanskrit);
   font-size: 1.717rem;
   line-height: 1.3;

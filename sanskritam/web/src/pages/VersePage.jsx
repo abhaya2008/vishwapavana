@@ -3,6 +3,14 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useDatabase, IS_STATIC, resolveUllekhaLinks, resolveAshtadhyayiRefs } from '../db/database';
 import { generateLakaraForms, generateKrutForms, LAKARA_ENUM, KRUT_ENUM, UPASARGA_LIST } from '../utils/dhatuEngine';
 
+// Reading-size control (A-/A+): scales the document root's font-size, since the
+// whole stylesheet is built on rem units — restored to the default on unmount
+// so the preference doesn't leak into other pages.
+const FONT_PX_DEFAULT = 16;
+const FONT_PX_MIN = 13;
+const FONT_PX_MAX = 22;
+const FONT_PX_STEP = 1;
+
 // Applied everywhere commentary/verse HTML is rendered, so both the Mahabharata
 // ullekha cross-references and ashtadhyayi-com's <<sutra>> [[a.p.n]] citations
 // (and its other inline markup) resolve to real links/styling instead of raw text.
@@ -1712,6 +1720,10 @@ export default function VersePage() {
     const [currentVerseIndex, setCurrentVerseIndex] = useState(0);
     const [commentaries, setCommentaries] = useState([]);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [fontPx, setFontPx] = useState(() => {
+        const saved = Number(localStorage.getItem('sanskritam-font-px'));
+        return saved >= FONT_PX_MIN && saved <= FONT_PX_MAX ? saved : FONT_PX_DEFAULT;
+    });
     const [activeTab, setActiveTab] = useState(0);
     const [showScrollTop, setShowScrollTop] = useState(false);
     const [openPanes, setOpenPanes] = useState({});
@@ -1907,6 +1919,17 @@ export default function VersePage() {
 
     // Reset shloka edit mode on verse change
     useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); }, [currentVerseIndex]);
+
+    // Reading-size control: apply to the document root while this page is open,
+    // restore the default on unmount so other pages aren't affected.
+    useEffect(() => {
+        document.documentElement.style.fontSize = `${fontPx}px`;
+        localStorage.setItem('sanskritam-font-px', String(fontPx));
+        return () => { document.documentElement.style.fontSize = ''; };
+    }, [fontPx]);
+
+    const decreaseFontSize = () => setFontPx(v => Math.max(FONT_PX_MIN, v - FONT_PX_STEP));
+    const increaseFontSize = () => setFontPx(v => Math.min(FONT_PX_MAX, v + FONT_PX_STEP));
 
     const saveShloka = async () => {
         if (!currentVerse) return;
@@ -2246,10 +2269,21 @@ ${wrapper.innerHTML}
                                 <Link to={`/text/${chapter.text_id}`} className="verse-card-back-btn" title="सर्वे अध्यायाः">
                                     ←
                                 </Link>
-                                <div className="verse-badge-sticky">
-                                    {currentVerse.verse_number}
-                                </div>
                                 <div className="verse-card-toprow-actions">
+                                    <div className="font-size-control" title="लेखाकारमानम्">
+                                        <button
+                                            className="verse-card-icon-btn font-size-btn"
+                                            onClick={decreaseFontSize}
+                                            disabled={fontPx <= FONT_PX_MIN}
+                                            aria-label="Decrease font size"
+                                        >A−</button>
+                                        <button
+                                            className="verse-card-icon-btn font-size-btn"
+                                            onClick={increaseFontSize}
+                                            disabled={fontPx >= FONT_PX_MAX}
+                                            aria-label="Increase font size"
+                                        >A+</button>
+                                    </div>
                                     {!editingShloka && (
                                         <button
                                             className="verse-card-icon-btn"
@@ -2286,12 +2320,17 @@ ${wrapper.innerHTML}
                                         disabled={currentVerseIndex === 0}
                                         aria-label="पूर्वश्लोकः"
                                     >‹</button>
-                                    <div className="verse-text-sticky">
-                                        {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
-                                            <div key={i}>
-                                                {pada}{i < arr.length - 1 ? ' ।' : ''}
-                                            </div>
-                                        ))}
+                                    <div className="verse-text-cols">
+                                        <div className="verse-badge-sticky">
+                                            {currentVerse.verse_number}
+                                        </div>
+                                        <div className="verse-text-sticky">
+                                            {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
+                                                <div key={i}>
+                                                    {pada}{i < arr.length - 1 ? ' ।' : ''}
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
                                     <button
                                         className="verse-nav-arrow"
