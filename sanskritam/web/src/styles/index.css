@@ -2415,10 +2415,18 @@ a.anu-ref-chip:hover {
 
 .verse-main-content {
   flex: 1;
-  padding: var(--space-md);
-  max-width: 80%;
-  margin: 0 auto;
-  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  width: 78%;
+  max-width: 78%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .verse-main-content {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 /* Sticky Verse Container */
@@ -2430,8 +2438,8 @@ a.anu-ref-chip:hover {
      index panel centers itself in — is never covered by it */
   z-index: 60;
   background: linear-gradient(180deg, #ffecd0, #fff0d9);
-  padding-bottom: var(--space-sm);
-  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-xs);
   transition: top 0.25s ease;
 }
 
@@ -2443,7 +2451,7 @@ body.header-collapsed .sticky-verse-container {
   background: var(--card-background-color);
   border: 2px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: var(--space-md) var(--space-md) var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
   text-align: center;
   position: relative;
   box-shadow: var(--shadow-md);
@@ -2525,7 +2533,7 @@ body.header-collapsed .sticky-verse-container {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-top: var(--space-xs);
+  margin-top: 0.15rem;
 }
 
 .verse-nav-arrow {
@@ -2561,7 +2569,7 @@ body.header-collapsed .sticky-verse-container {
   min-width: 0;
   font-family: var(--font-sanskrit);
   font-size: 1.717rem;
-  line-height: 1.9;
+  line-height: 1.3;
   color: var(--red-title-color);
   padding: 0 var(--space-sm);
 }
@@ -2809,26 +2817,35 @@ a.ullekha-ref:hover {
   width: 100%;
 }
 
-/* Right-side fixed index — sits outside the content column */
+/* Right-side fixed index — sits outside the content column, filling the
+   width the main column leaves reserved (see .verse-main-content) */
 .mm-index {
   position: fixed;
-  top: 50%;
+  top: 64px;
   right: 0;
-  transform: translateY(-50%);
   z-index: 50;
-  width: 160px;
+  width: 21%;
+  min-width: 220px;
+  max-width: 320px;
+  max-height: calc(100vh - 80px);
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--card-background-color);
   border: 1px solid var(--border-color);
   border-right: none;
   border-radius: var(--radius-md) 0 0 var(--radius-md);
-  overflow: hidden;
   font-family: var(--font-sanskrit);
   box-shadow: -2px 0 8px rgba(0,0,0,0.08);
-  transition: width 0.2s ease;
+  transition: width 0.2s ease, top 0.25s ease;
+}
+
+body.header-collapsed .mm-index {
+  top: var(--space-sm);
 }
 
 .mm-index-collapsed {
   width: 30px;
+  min-width: 0;
 }
 
 .mm-index-heading {
@@ -4031,7 +4048,7 @@ a.ullekha-ref:hover {
 
   .verse-text-sticky {
     font-size: 1.367rem;
-    line-height: 1.8;
+    line-height: 1.25;
     padding: 0 var(--space-xs);
   }
 
