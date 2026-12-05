@@ -341,6 +341,11 @@ body {
   background-color: #935655;
   padding: 0.35rem 0;
   box-shadow: var(--shadow-md);
+  transition: transform 0.25s ease;
+}
+
+.header-hidden {
+  transform: translateY(-100%);
 }
 
 .header-inner {
@@ -2406,8 +2411,6 @@ a.anu-ref-chip:hover {
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, #ffecd0, #fff0d9, #fff5e3, #fff9ec, #fff);
-  padding-bottom: 70px;
-  /* Space for bottom nav */
 }
 
 .verse-main-content {
@@ -2422,10 +2425,18 @@ a.anu-ref-chip:hover {
 .sticky-verse-container {
   position: sticky;
   top: 60px;
-  z-index: 40;
+  /* above .mm-index (z-index: 50, position: fixed) so the verse nav card —
+     now carrying prev/next arrows at roughly the same vertical band the
+     index panel centers itself in — is never covered by it */
+  z-index: 60;
   background: linear-gradient(180deg, #ffecd0, #fff0d9);
   padding-bottom: var(--space-sm);
   margin-bottom: var(--space-sm);
+  transition: top 0.25s ease;
+}
+
+body.header-collapsed .sticky-verse-container {
+  top: 0;
 }
 
 .verse-sticky-card {
@@ -2438,12 +2449,62 @@ a.anu-ref-chip:hover {
   box-shadow: var(--shadow-md);
 }
 
-/* Verse Number Badge - Top Center Circle */
+/* Top row of the verse card: back-to-text, verse number, utility icons */
+.verse-card-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.verse-card-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  color: var(--color-maroon-dark);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.verse-card-back-btn:hover {
+  background: var(--title-card-color);
+}
+
+.verse-card-toprow-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.verse-card-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--color-maroon, #7B1C1C);
+  font-size: 1.067rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: var(--transition-fast);
+}
+
+.verse-card-icon-btn:hover {
+  opacity: 1;
+  background: var(--title-card-color);
+}
+
+/* Verse Number Badge - inline circle in the top row */
 .verse-badge-sticky {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%);
   background: var(--color-maroon);
   color: #FFF0D1;
   width: 32px;
@@ -2456,16 +2517,66 @@ a.anu-ref-chip:hover {
   font-size: 1.067rem;
   font-weight: 600;
   border: 2px solid var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* Verse text flanked by prev/next arrows, like sanskritam.world's reader */
+.verse-nav-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.verse-nav-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--title-card-color);
+  border: 1px solid var(--border-color);
+  color: var(--color-maroon-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.verse-nav-arrow:hover:not(:disabled) {
+  background: var(--color-maroon);
+  color: #FFF0D1;
+}
+
+.verse-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 /* Main Verse Text - Red/Maroon */
 .verse-text-sticky {
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-sanskrit);
   font-size: 1.717rem;
   line-height: 1.9;
   color: var(--red-title-color);
-  padding: var(--space-sm) var(--space-sm) var(--space-xs);
-  margin-top: var(--space-xs);
+  padding: 0 var(--space-sm);
+}
+
+.shabdaccheda-inline-content {
+  font-family: var(--font-sanskrit);
+  font-size: 1.067rem;
+  color: var(--color-subheading-hero);
+  background: var(--title-card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-sm) auto 0;
+  max-width: 90%;
+  line-height: 1.8;
 }
 
 /* Shabdaccheda Dropdown Button */
@@ -3798,51 +3909,10 @@ a.ullekha-ref:hover {
   white-space: pre-wrap;
 }
 
-/* Fixed Bottom Navigation Bar */
-.bottom-nav-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: var(--card-background-color);
-  border-top: 2px solid var(--border-color);
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  z-index: 100;
-  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.bottom-nav-btn {
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  font-size: 1.967rem;
-  color: var(--color-maroon-dark);
-  cursor: pointer;
-  transition: var(--transition-fast);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-}
-
-.bottom-nav-btn:hover {
-  background: var(--title-card-color);
-}
-
-.bottom-nav-btn:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
 /* Scroll to Top Button */
 .scroll-top-btn {
   position: fixed;
-  bottom: 80px;
+  bottom: var(--space-lg);
   right: var(--space-md);
   width: 50px;
   height: 50px;
@@ -3962,13 +4032,26 @@ a.ullekha-ref:hover {
   .verse-text-sticky {
     font-size: 1.367rem;
     line-height: 1.8;
+    padding: 0 var(--space-xs);
   }
 
   .verse-badge-sticky {
-    width: 32px;
-    height: 32px;
-    font-size: 1.067rem;
-    top: -16px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.967rem;
+  }
+
+  .verse-nav-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 1.267rem;
+  }
+
+  .verse-card-back-btn,
+  .verse-card-icon-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.967rem;
   }
 
   .commentary-block-header {

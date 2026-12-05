@@ -1711,7 +1711,7 @@ export default function VersePage() {
     const [verses, setVerses] = useState([]);
     const [currentVerseIndex, setCurrentVerseIndex] = useState(0);
     const [commentaries, setCommentaries] = useState([]);
-    const [showPadaccheda] = useState(false);
+    const [showPadaccheda, setShowPadaccheda] = useState(false);
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [activeTab, setActiveTab] = useState(0);
     const [showScrollTop, setShowScrollTop] = useState(false);
@@ -1907,7 +1907,7 @@ export default function VersePage() {
     }, [currentVerseIndex, updateVerse, updateCommentary, createCommentary, refreshCommentaries, handleGhError]);
 
     // Reset shloka edit mode on verse change
-    useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); }, [currentVerseIndex]);
+    useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); setShowPadaccheda(false); }, [currentVerseIndex]);
 
     const saveShloka = async () => {
         if (!currentVerse) return;
@@ -2243,21 +2243,27 @@ ${wrapper.innerHTML}
                 <div className="sticky-verse-container" ref={verseCardRef}>
                     {currentVerse && (
                         <div className="verse-sticky-card">
-                            {/* Verse Number Badge */}
-                            <div className="verse-badge-sticky">
-                                {currentVerse.verse_number}
+                            <div className="verse-card-toprow">
+                                <Link to={`/text/${chapter.text_id}`} className="verse-card-back-btn" title="सर्वे अध्यायाः">
+                                    ←
+                                </Link>
+                                <div className="verse-badge-sticky">
+                                    {currentVerse.verse_number}
+                                </div>
+                                <div className="verse-card-toprow-actions">
+                                    {!editingShloka && (
+                                        <button
+                                            className="verse-card-icon-btn"
+                                            title="Edit shloka text"
+                                            onClick={() => requireAuth(() => { setShlokaDraft(currentVerse.content_sanskrit || ''); setEditingShloka(true); })}
+                                        >✎</button>
+                                    )}
+                                    <button className="verse-card-icon-btn" onClick={downloadAsWord} title="Download as Word document">⬇</button>
+                                    <button className="verse-card-icon-btn" onClick={() => setSidebarOpen(true)} title="श्लोक सूची">≡</button>
+                                </div>
                             </div>
 
-                            {/* Shloka Edit Button */}
-                            {!editingShloka && (
-                                <button
-                                    className="shloka-edit-btn"
-                                    title="Edit shloka text"
-                                    onClick={() => requireAuth(() => { setShlokaDraft(currentVerse.content_sanskrit || ''); setEditingShloka(true); })}
-                                >✎</button>
-                            )}
-
-                            {/* Main Verse Text */}
+                            {/* Main Verse Text, with prev/next navigation flanking it */}
                             {editingShloka ? (
                                 <div className="shloka-edit-wrap">
                                     <textarea
@@ -2274,13 +2280,46 @@ ${wrapper.innerHTML}
                                     </div>
                                 </div>
                             ) : (
-                                <div className="verse-text-sticky">
-                                    {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
-                                        <div key={i}>
-                                            {pada}{i < arr.length - 1 ? ' ।' : ''}
+                                <>
+                                    <div className="verse-nav-row">
+                                        <button
+                                            className="verse-nav-arrow"
+                                            onClick={goToPrevVerse}
+                                            disabled={currentVerseIndex === 0}
+                                            aria-label="पूर्वश्लोकः"
+                                        >‹</button>
+                                        <div className="verse-text-sticky">
+                                            {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
+                                                <div key={i}>
+                                                    {pada}{i < arr.length - 1 ? ' ।' : ''}
+                                                </div>
+                                            ))}
                                         </div>
-                                    ))}
-                                </div>
+                                        <button
+                                            className="verse-nav-arrow"
+                                            onClick={goToNextVerse}
+                                            disabled={currentVerseIndex >= verses.length - 1}
+                                            aria-label="अग्रिमश्लोकः"
+                                        >›</button>
+                                    </div>
+
+                                    {currentVerse.padaccheda && (
+                                        <>
+                                            <button
+                                                type="button"
+                                                className="shabdaccheda-dropdown"
+                                                onClick={() => setShowPadaccheda(v => !v)}
+                                            >
+                                                शब्दच्छेद {showPadaccheda ? 'छिपाएँ' : 'दिखाएँ'} {showPadaccheda ? '▲' : '⌄'}
+                                            </button>
+                                            {showPadaccheda && (
+                                                <div className="shabdaccheda-inline-content">
+                                                    {currentVerse.padaccheda}
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+                                </>
                             )}
                         </div>
                     )}
@@ -2390,40 +2429,6 @@ ${wrapper.innerHTML}
                     </button>
                 )}
             </main>
-
-            {/* Fixed Bottom Navigation Bar - like shikshapatri/1 */}
-            <nav className="bottom-nav-bar">
-                <Link to={`/text/${chapter.text_id}`} className="bottom-nav-btn">
-                    ←
-                </Link>
-                <button
-                    className="bottom-nav-btn"
-                    onClick={goToPrevVerse}
-                    disabled={currentVerseIndex === 0}
-                >
-                    ‹
-                </button>
-                <button
-                    className="bottom-nav-btn"
-                    onClick={goToNextVerse}
-                    disabled={currentVerseIndex >= verses.length - 1}
-                >
-                    ›
-                </button>
-                <button
-                    className="bottom-nav-btn"
-                    onClick={downloadAsWord}
-                    title="Download as Word document"
-                >
-                    ⬇
-                </button>
-                <button
-                    className="bottom-nav-btn"
-                    onClick={() => setSidebarOpen(true)}
-                >
-                    ≡
-                </button>
-            </nav>
 
             {/* Verse Selector Sidebar */}
             {authModal && (
