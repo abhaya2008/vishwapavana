@@ -497,6 +497,8 @@ function RichTextEditor({ initialValue, onChange, onInsertTable }) {
     const ref = useRef(null);
     const [tableMenuOpen, setTableMenuOpen] = useState(false);
     const savedRangeRef = useRef(null);
+    const [fontColor, setFontColor] = useState('#7B1C1C');
+    const [highlightColor, setHighlightColor] = useState('#FFF59D');
 
     useEffect(() => {
         if (ref.current) {
@@ -575,20 +577,24 @@ function RichTextEditor({ initialValue, onChange, onInsertTable }) {
                 <button type="button" className="rte-btn rte-btn-align" onMouseDown={noBlur} onClick={() => exec('justifyRight')} title="Align right">⊣</button>
                 <button type="button" className="rte-btn rte-btn-align" onMouseDown={noBlur} onClick={() => exec('justifyFull')} title="Justify">≣</button>
                 <span className="rte-sep" />
-                <label className="rte-color-swatch" title="Text color">
+                <label className="rte-color-swatch" title="Text color — select text first, then pick a color">
                     <span className="rte-color-swatch-icon">A</span>
+                    <span className="rte-color-swatch-bar" style={{ background: fontColor }} />
                     <input
                         type="color"
+                        value={fontColor}
                         onMouseDown={saveSelection}
-                        onChange={(e) => execWithSavedSelection('foreColor', e.target.value)}
+                        onChange={(e) => { setFontColor(e.target.value); execWithSavedSelection('foreColor', e.target.value); }}
                     />
                 </label>
-                <label className="rte-color-swatch" title="Highlight color">
+                <label className="rte-color-swatch" title="Highlight color — select text first, then pick a color">
                     <span className="rte-color-swatch-icon">🖊</span>
+                    <span className="rte-color-swatch-bar" style={{ background: highlightColor }} />
                     <input
                         type="color"
+                        value={highlightColor}
                         onMouseDown={saveSelection}
-                        onChange={(e) => execWithSavedSelection('hiliteColor', e.target.value)}
+                        onChange={(e) => { setHighlightColor(e.target.value); execWithSavedSelection('hiliteColor', e.target.value); }}
                     />
                 </label>
                 <button type="button" className="rte-btn" onMouseDown={noBlur} onClick={() => exec('insertText', '\t')} title="Insert tab">⇥ Tab</button>
