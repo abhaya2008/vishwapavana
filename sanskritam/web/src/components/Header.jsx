@@ -58,6 +58,37 @@ export default function Header() {
     const [searchQuery, setSearchQuery] = useState('');
     const [ghModal, setGhModal] = useState(false);
     const [authPrompt, setAuthPrompt] = useState(false);
+    const [hidden, setHidden] = useState(false);
+    const lastScrollY = useRef(0);
+
+    // Collapse the header on scroll-down (past a small threshold) and bring it
+    // back on scroll-up, so reading pages get more vertical space — a body
+    // class mirrors this so sticky in-page elements (e.g. the verse nav card)
+    // can close the gap the header normally occupies.
+    useEffect(() => {
+        lastScrollY.current = window.scrollY;
+        const handleScroll = () => {
+            const y = window.scrollY;
+            const delta = y - lastScrollY.current;
+            if (y < 80) {
+                setHidden(false);
+            } else if (delta > 4) {
+                setHidden(true);
+            } else if (delta < -4) {
+                setHidden(false);
+            }
+            lastScrollY.current = y;
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const collapsed = hidden && !drawerOpen;
+
+    useEffect(() => {
+        document.body.classList.toggle('header-collapsed', collapsed);
+        return () => document.body.classList.remove('header-collapsed');
+    }, [collapsed]);
 
     const handleSearch = (e) => {
         e.preventDefault();
@@ -78,7 +109,7 @@ export default function Header() {
 
     return (
         <>
-            <header className="header">
+            <header className={`header${collapsed ? ' header-hidden' : ''}`}>
                 <div className="container header-inner">
                     <Link to="/" className="logo">
                         <img src={`${import.meta.env.BASE_URL}images/swadhyayaha.png`} alt="स्वाध्यायः" className="logo-img" />
