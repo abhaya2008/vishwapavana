@@ -495,6 +495,7 @@ function resolvePaneData(def, verse, commentaries) {
 function RichTextEditor({ initialValue, onChange, onInsertTable }) {
     const ref = useRef(null);
     const [tableMenuOpen, setTableMenuOpen] = useState(false);
+    const savedRangeRef = useRef(null);
 
     useEffect(() => {
         if (ref.current) {
@@ -514,9 +515,30 @@ function RichTextEditor({ initialValue, onChange, onInsertTable }) {
 
     const noBlur = (e) => e.preventDefault();
 
-    const exec = (cmd) => {
+    const exec = (cmd, value = null) => {
         ref.current.focus();
-        document.execCommand(cmd, false, null);
+        document.execCommand(cmd, false, value);
+        onChange(ref.current.innerHTML);
+    };
+
+    // Native <input type="color"> steals focus (and with it, the contentEditable's
+    // selection) the moment its picker opens, so the color is saved here — before
+    // that happens — and restored right before applying it.
+    const saveSelection = () => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && ref.current.contains(sel.anchorNode)) {
+            savedRangeRef.current = sel.getRangeAt(0).cloneRange();
+        }
+    };
+
+    const execWithSavedSelection = (cmd, value) => {
+        ref.current.focus();
+        if (savedRangeRef.current) {
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(savedRangeRef.current);
+        }
+        document.execCommand(cmd, false, value);
         onChange(ref.current.innerHTML);
     };
 
@@ -551,6 +573,24 @@ function RichTextEditor({ initialValue, onChange, onInsertTable }) {
                 <button type="button" className="rte-btn rte-btn-align" onMouseDown={noBlur} onClick={() => exec('justifyCenter')} title="Align center">≡</button>
                 <button type="button" className="rte-btn rte-btn-align" onMouseDown={noBlur} onClick={() => exec('justifyRight')} title="Align right">⊣</button>
                 <button type="button" className="rte-btn rte-btn-align" onMouseDown={noBlur} onClick={() => exec('justifyFull')} title="Justify">≣</button>
+                <span className="rte-sep" />
+                <label className="rte-color-swatch" title="Text color">
+                    <span className="rte-color-swatch-icon">A</span>
+                    <input
+                        type="color"
+                        onMouseDown={saveSelection}
+                        onChange={(e) => execWithSavedSelection('foreColor', e.target.value)}
+                    />
+                </label>
+                <label className="rte-color-swatch" title="Highlight color">
+                    <span className="rte-color-swatch-icon">🖊</span>
+                    <input
+                        type="color"
+                        onMouseDown={saveSelection}
+                        onChange={(e) => execWithSavedSelection('hiliteColor', e.target.value)}
+                    />
+                </label>
+                <button type="button" className="rte-btn" onMouseDown={noBlur} onClick={() => exec('insertText', '\t')} title="Insert tab">⇥ Tab</button>
                 <span className="rte-sep" />
                 <span className="rte-table-wrap" style={{ position: 'relative' }}>
                     <button
@@ -1767,14 +1807,20 @@ export default function VersePage() {
     const commentaryContainerRef = useRef(null);
     const [hiddenPanes, setHiddenPanes] = useState(() => new Set());
     const [paneStickyTop, setPaneStickyTop] = useState(64);
+    const [paneHeaderHeight, setPaneHeaderHeight] = useState(44);
 
-    // Keep each commentary pane's header pinned just below the sticky verse
-    // card (whose own height/position shifts with header-collapse and the
-    // reading-size control), so edit/save stays reachable on long content.
+    // Keep each commentary pane's header (and, while editing, the rich-text
+    // toolbar right below it) pinned just below the sticky verse card —
+    // whose own height/position shifts with header-collapse and the reading-
+    // size control — so edit/save stays reachable on long content.
     useEffect(() => {
         const updateOffset = () => {
             if (verseCardRef.current) {
                 setPaneStickyTop(verseCardRef.current.getBoundingClientRect().bottom);
+            }
+            const anyHeader = document.querySelector('.mm-pane-header');
+            if (anyHeader) {
+                setPaneHeaderHeight(anyHeader.getBoundingClientRect().height);
             }
         };
         updateOffset();
@@ -2425,7 +2471,7 @@ ${wrapper.innerHTML}
                 <div
                     className="commentary-container"
                     ref={commentaryContainerRef}
-                    style={{ '--pane-sticky-top': `${paneStickyTop}px` }}
+                    style={{ '--pane-sticky-top': `${paneStickyTop}px`, '--pane-header-height': `${paneHeaderHeight}px` }}
                 >
                     {!isMahabharata && versePanes.length > 0 ? (
                         /* Standard collapsible panes + right index for all verses */

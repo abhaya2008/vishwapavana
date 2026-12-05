@@ -2715,12 +2715,17 @@ body.header-collapsed .sticky-verse-container {
 .commentary-para {
   margin: 0;
   padding: 0;
+  text-indent: 2em;
   line-height: 1.85;
   font-family: var(--font-sanskrit);
   font-size: 1.267rem;
   color: var(--text-color);
   text-align: justify;
   text-justify: inter-character;
+}
+
+.para-teeka-content {
+  text-indent: 2em;
 }
 
 /* === Pratika (Mula text highlight in Vyakhyana / Commentary) === */
@@ -3318,7 +3323,9 @@ body.header-collapsed .mm-index {
 .rte-wrapper {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  overflow: hidden;
+  /* No overflow:hidden — it would clip the toolbar's position:sticky to this
+     wrapper's own box instead of the viewport. Corners are rounded directly
+     on the toolbar/content edges instead (see .rte-content below). */
 }
 
 .rte-toolbar {
@@ -3327,8 +3334,14 @@ body.header-collapsed .mm-index {
   padding: 0.3rem 0.5rem;
   background: #f5ede0;
   border-bottom: 1px solid var(--border-color);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   flex-wrap: wrap;
   align-items: center;
+  /* Pinned just below the (also sticky) pane header, so it stays reachable
+     on a long edit instead of scrolling away with the content above it. */
+  position: sticky;
+  top: calc(var(--pane-sticky-top, 64px) + var(--pane-header-height, 44px));
+  z-index: 25;
 }
 
 .rte-btn {
@@ -3369,9 +3382,47 @@ body.header-collapsed .mm-index {
   vertical-align: middle;
 }
 
+/* Font-color / highlight-color pickers — the native <input type="color">
+   swatch is kept but visually reduced to a thin underline beneath the icon,
+   matching the compact look of the other toolbar buttons. */
+.rte-color-swatch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.1rem 0.3rem 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.rte-color-swatch:hover {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: var(--border-color);
+}
+
+.rte-color-swatch-icon {
+  font-size: 0.987rem;
+  line-height: 1;
+  color: var(--text-color);
+}
+
+.rte-color-swatch input[type="color"] {
+  width: 1.3rem;
+  height: 0.3rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
 .rte-content {
   min-height: 120px;
   padding: 0.75rem 1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   font-family: var(--font-sanskrit);
   font-size: 1.167rem;
   line-height: 1.9;
