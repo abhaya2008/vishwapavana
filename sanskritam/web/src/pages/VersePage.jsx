@@ -1720,6 +1720,7 @@ export default function VersePage() {
     const [currentVerseIndex, setCurrentVerseIndex] = useState(0);
     const [commentaries, setCommentaries] = useState([]);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [shlokaExpanded, setShlokaExpanded] = useState(false);
     const [fontPx, setFontPx] = useState(() => {
         const saved = Number(localStorage.getItem('sanskritam-font-px'));
         return saved >= FONT_PX_MIN && saved <= FONT_PX_MAX ? saved : FONT_PX_DEFAULT;
@@ -1918,7 +1919,7 @@ export default function VersePage() {
     }, [currentVerseIndex, updateVerse, updateCommentary, createCommentary, refreshCommentaries, handleGhError]);
 
     // Reset shloka edit mode on verse change
-    useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); }, [currentVerseIndex]);
+    useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); setShlokaExpanded(false); }, [currentVerseIndex]);
 
     // Reading-size control: apply to the document root while this page is open,
     // restore the default on unmount so other pages aren't affected.
@@ -2325,11 +2326,30 @@ ${wrapper.innerHTML}
                                             {currentVerse.verse_number}
                                         </div>
                                         <div className="verse-text-sticky">
-                                            {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
-                                                <div key={i}>
-                                                    {pada}{i < arr.length - 1 ? ' ।' : ''}
-                                                </div>
-                                            ))}
+                                            {(() => {
+                                                const padas = currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean);
+                                                const isLong = padas.length > 2;
+                                                const collapsed = isLong && !shlokaExpanded;
+                                                const visible = collapsed ? padas.slice(0, 2) : padas;
+                                                return (
+                                                    <>
+                                                        {visible.map((pada, i) => (
+                                                            <div key={i}>
+                                                                {pada}{(collapsed || i < visible.length - 1) ? ' ।' : ''}
+                                                            </div>
+                                                        ))}
+                                                        {isLong && (
+                                                            <button
+                                                                type="button"
+                                                                className="verse-text-expand-btn"
+                                                                onClick={() => setShlokaExpanded(v => !v)}
+                                                            >
+                                                                {shlokaExpanded ? '▲ संक्षिप्तम्' : '▼ पूर्णं पश्यतु'}
+                                                            </button>
+                                                        )}
+                                                    </>
+                                                );
+                                            })()}
                                         </div>
                                     </div>
                                     <button

@@ -2606,6 +2606,28 @@ body.header-collapsed .sticky-verse-container {
   padding: 0 var(--space-sm);
 }
 
+/* Shown only when a shloka has more than 2 padas, to keep the sticky card
+   (which stays on screen through the whole reading scroll) from growing tall */
+.verse-text-expand-btn {
+  display: block;
+  margin-top: 0.2rem;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sanskrit);
+  font-size: 0.867rem;
+  color: var(--color-subheading-hero);
+  cursor: pointer;
+  text-align: left;
+  opacity: 0.8;
+  transition: var(--transition-fast);
+}
+
+.verse-text-expand-btn:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 /* Commentary Container */
 .commentary-container {
   padding-bottom: var(--space-xl);
