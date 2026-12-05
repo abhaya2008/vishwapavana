@@ -1711,7 +1711,6 @@ export default function VersePage() {
     const [verses, setVerses] = useState([]);
     const [currentVerseIndex, setCurrentVerseIndex] = useState(0);
     const [commentaries, setCommentaries] = useState([]);
-    const [showPadaccheda, setShowPadaccheda] = useState(false);
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [activeTab, setActiveTab] = useState(0);
     const [showScrollTop, setShowScrollTop] = useState(false);
@@ -1907,7 +1906,7 @@ export default function VersePage() {
     }, [currentVerseIndex, updateVerse, updateCommentary, createCommentary, refreshCommentaries, handleGhError]);
 
     // Reset shloka edit mode on verse change
-    useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); setShowPadaccheda(false); }, [currentVerseIndex]);
+    useEffect(() => { setEditingShloka(false); setEditingAvatarnika(false); }, [currentVerseIndex]);
 
     const saveShloka = async () => {
         if (!currentVerse) return;
@@ -2280,46 +2279,27 @@ ${wrapper.innerHTML}
                                     </div>
                                 </div>
                             ) : (
-                                <>
-                                    <div className="verse-nav-row">
-                                        <button
-                                            className="verse-nav-arrow"
-                                            onClick={goToPrevVerse}
-                                            disabled={currentVerseIndex === 0}
-                                            aria-label="पूर्वश्लोकः"
-                                        >‹</button>
-                                        <div className="verse-text-sticky">
-                                            {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
-                                                <div key={i}>
-                                                    {pada}{i < arr.length - 1 ? ' ।' : ''}
-                                                </div>
-                                            ))}
-                                        </div>
-                                        <button
-                                            className="verse-nav-arrow"
-                                            onClick={goToNextVerse}
-                                            disabled={currentVerseIndex >= verses.length - 1}
-                                            aria-label="अग्रिमश्लोकः"
-                                        >›</button>
+                                <div className="verse-nav-row">
+                                    <button
+                                        className="verse-nav-arrow"
+                                        onClick={goToPrevVerse}
+                                        disabled={currentVerseIndex === 0}
+                                        aria-label="पूर्वश्लोकः"
+                                    >‹</button>
+                                    <div className="verse-text-sticky">
+                                        {currentVerse.content_sanskrit.split(/\s*।\s*/).filter(Boolean).map((pada, i, arr) => (
+                                            <div key={i}>
+                                                {pada}{i < arr.length - 1 ? ' ।' : ''}
+                                            </div>
+                                        ))}
                                     </div>
-
-                                    {currentVerse.padaccheda && (
-                                        <>
-                                            <button
-                                                type="button"
-                                                className="shabdaccheda-dropdown"
-                                                onClick={() => setShowPadaccheda(v => !v)}
-                                            >
-                                                शब्दच्छेद {showPadaccheda ? 'छिपाएँ' : 'दिखाएँ'} {showPadaccheda ? '▲' : '⌄'}
-                                            </button>
-                                            {showPadaccheda && (
-                                                <div className="shabdaccheda-inline-content">
-                                                    {currentVerse.padaccheda}
-                                                </div>
-                                            )}
-                                        </>
-                                    )}
-                                </>
+                                    <button
+                                        className="verse-nav-arrow"
+                                        onClick={goToNextVerse}
+                                        disabled={currentVerseIndex >= verses.length - 1}
+                                        aria-label="अग्रिमश्लोकः"
+                                    >›</button>
+                                </div>
                             )}
                         </div>
                     )}
