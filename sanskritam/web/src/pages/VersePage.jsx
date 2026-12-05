@@ -1739,38 +1739,6 @@ function ParaCommentaryContent({ paragraphs, content }) {
     return <CommentaryContent content={content} />;
 }
 
-function CommentaryFilterBar({ panes, hiddenPanes, onChange }) {
-    const allSelected = panes.length > 0 && panes.every(p => !hiddenPanes.has(p.key));
-
-    const toggle = (key) => {
-        const next = new Set(hiddenPanes);
-        if (next.has(key)) next.delete(key); else next.add(key);
-        onChange(next);
-    };
-
-    const toggleAll = () => {
-        if (allSelected) {
-            onChange(new Set(panes.map(p => p.key)));
-        } else {
-            onChange(new Set());
-        }
-    };
-
-    return (
-        <div className="cf-bar">
-            <label className="cf-item cf-all">
-                <input type="checkbox" checked={allSelected} onChange={toggleAll} />
-                <span>All</span>
-            </label>
-            {panes.map(p => (
-                <label key={p.key} className="cf-item">
-                    <input type="checkbox" checked={!hiddenPanes.has(p.key)} onChange={() => toggle(p.key)} />
-                    <span>{p.title}</span>
-                </label>
-            ))}
-        </div>
-    );
-}
 
 export default function VersePage() {
     const { chapterId, verseId } = useParams();
@@ -1935,6 +1903,20 @@ export default function VersePage() {
     const togglePane = useCallback((key) => {
         setOpenPanes(prev => ({ ...prev, [key]: prev[key] === false ? true : false }));
     }, []);
+
+    const togglePaneVisibility = useCallback((key) => {
+        setHiddenPanes(prev => {
+            const next = new Set(prev);
+            if (next.has(key)) next.delete(key); else next.add(key);
+            return next;
+        });
+    }, []);
+
+    const allPanesVisible = versePanes.length > 0 && versePanes.every(p => !hiddenPanes.has(p.key));
+
+    const toggleAllPanesVisibility = useCallback(() => {
+        setHiddenPanes(allPanesVisible ? new Set(versePanes.map(p => p.key)) : new Set());
+    }, [allPanesVisible, versePanes]);
 
     const scrollToPane = useCallback((key) => {
         const el = document.getElementById(`mm-pane-${key}`);
@@ -2124,7 +2106,7 @@ export default function VersePage() {
             btn.replaceWith(div);
         });
         scratch.querySelectorAll(
-            'button, input, textarea, .mm-edit-btn, .cf-bar, .mm-index, .mm-bulk-btn, .bulk-overlay, .auth-overlay, .mm-pane-chevron, .verse-badge-sticky'
+            'button, input, textarea, .mm-edit-btn, .mm-index, .mm-bulk-btn, .bulk-overlay, .auth-overlay, .mm-pane-chevron, .verse-badge-sticky'
         ).forEach(el => el.remove());
 
         // Build one continuous table: an orange heading row + a white content row per
@@ -2321,7 +2303,7 @@ ${wrapper.innerHTML}
         <div className="verse-page-wrapper">
             <Header />
 
-            <main className="verse-main-content" id="mainsection">
+            <main className={`verse-main-content${indexMinimized ? ' verse-main-content-full' : ''}`} id="mainsection">
                 {/* Avatarnika (introduction shown before the shloka) - scrolls normally, not sticky */}
                 {currentVerse && !isMahabharata && (
                     <div className="avatarnika-wrapper" ref={avatarnikaRef}>
@@ -2484,11 +2466,6 @@ ${wrapper.innerHTML}
                         /* Standard collapsible panes + right index for all verses */
                         <div className="mm-layout">
                             <div className="mm-panes">
-                                <CommentaryFilterBar
-                                    panes={versePanes}
-                                    hiddenPanes={hiddenPanes}
-                                    onChange={setHiddenPanes}
-                                />
                                 {IS_STATIC && savedAt && (Date.now() - savedAt < 30000) && (
                                     <div style={{ margin: '0.4rem 0', padding: '0.5rem 0.8rem', background: '#F0FFF4', border: '1px solid #68D391', borderRadius: '6px', fontSize: '0.987rem', color: '#276749' }}>
                                         ✓ Saved to GitHub! Refresh the page to see latest data.
@@ -2534,9 +2511,24 @@ ${wrapper.innerHTML}
                                 </div>
                                 {!indexMinimized && (
                                     <>
+                                    <label className="mm-index-item mm-index-all-row">
+                                        <input
+                                            type="checkbox"
+                                            checked={allPanesVisible}
+                                            onChange={toggleAllPanesVisibility}
+                                        />
+                                        <span className="mm-index-all-label">सर्वाणि</span>
+                                    </label>
                                     <ul className="mm-index-list">
                                         {versePanes.map(def => (
                                             <li key={def.key} className="mm-index-item">
+                                                <input
+                                                    type="checkbox"
+                                                    className="mm-index-checkbox"
+                                                    checked={!hiddenPanes.has(def.key)}
+                                                    onChange={() => togglePaneVisibility(def.key)}
+                                                    aria-label={`${def.title} दर्शयतु`}
+                                                />
                                                 <button
                                                     className={`mm-index-btn${activePane === def.key ? ' active' : ''}${hiddenPanes.has(def.key) ? ' mm-index-btn-hidden' : ''}`}
                                                     onClick={() => {

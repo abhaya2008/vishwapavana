@@ -2420,6 +2420,13 @@ a.anu-ref-chip:hover {
   max-width: 78%;
   margin: 0;
   box-sizing: border-box;
+  transition: width 0.2s ease, max-width 0.2s ease;
+}
+
+/* Fills the space the index normally reserves, once it's minimized */
+.verse-main-content-full {
+  width: 100%;
+  max-width: 100%;
 }
 
 @media (max-width: 700px) {
@@ -2927,6 +2934,10 @@ body.header-collapsed .mm-index {
 }
 
 .mm-index-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 0.5rem;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -2934,11 +2945,48 @@ body.header-collapsed .mm-index {
   border-bottom: none;
 }
 
+.mm-index-checkbox {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  accent-color: var(--color-maroon);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* "Select all" row, pinned above the per-pane list */
+.mm-index-all-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+  background: var(--title-card-color);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.mm-index-all-row input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+  accent-color: var(--color-maroon);
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.mm-index-all-label {
+  font-family: var(--font-sanskrit);
+  font-size: 0.907rem;
+  font-weight: 700;
+  color: var(--color-maroon-dark);
+}
+
 .mm-index-btn {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
-  padding: 0.32rem 0.55rem;
+  padding: 0.32rem 0.55rem 0.32rem 0;
   font-family: var(--font-sanskrit);
   font-size: 0.947rem;
   color: var(--color-subheading-hero);
@@ -2971,50 +3019,6 @@ body.header-collapsed .mm-index {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-}
-
-/* ── Inline commentary filter bar ───────────────────────────────── */
-.cf-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.45rem;
-  align-items: center;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: var(--card-background-color);
-  margin-bottom: 0.5rem;
-}
-
-.cf-item {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  font-size: 0.907rem;
-  font-family: var(--font-sanskrit);
-  color: var(--color-maroon-dark);
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  line-height: 1.3;
-}
-
-.cf-item input[type="checkbox"] {
-  width: 11px;
-  height: 11px;
-  accent-color: var(--color-maroon);
-  cursor: pointer;
-  flex-shrink: 0;
-  margin: 0;
-}
-
-.cf-all {
-  font-weight: 700;
-  font-family: var(--font-sans);
-  font-size: 0.867rem;
-  padding-right: 0.45rem;
-  margin-right: 0.2rem;
-  border-right: 1px solid var(--border-color);
 }
 
 .mm-index-btn-hidden {
