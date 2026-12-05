@@ -2457,7 +2457,8 @@ body.header-collapsed .sticky-verse-container {
   box-shadow: var(--shadow-md);
 }
 
-/* Top row of the verse card: back-to-text, verse number, utility icons */
+/* Top row of the verse card: back-to-text, utility icons (verse number now
+   sits beside the shloka text itself, see .verse-text-cols) */
 .verse-card-toprow {
   display: flex;
   align-items: center;
@@ -2511,7 +2512,26 @@ body.header-collapsed .sticky-verse-container {
   background: var(--title-card-color);
 }
 
-/* Verse Number Badge - inline circle in the top row */
+/* Reading-size control (A-/A+), grouped with the other top-row icon buttons */
+.font-size-control {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding-right: 0.2rem;
+  margin-right: 0.1rem;
+  border-right: 1px solid var(--border-color);
+}
+
+.font-size-btn {
+  width: auto !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0 0.4rem;
+  font-size: 0.867rem !important;
+  font-family: var(--font-english);
+  font-weight: 700;
+}
+
+/* Verse Number Badge - sits beside the shloka text, see .verse-text-cols */
 .verse-badge-sticky {
   background: var(--color-maroon);
   color: #FFF0D1;
@@ -2526,6 +2546,17 @@ body.header-collapsed .sticky-verse-container {
   font-weight: 600;
   border: 2px solid var(--color-gold);
   flex-shrink: 0;
+}
+
+/* Two-column pairing of the verse-number badge (right-aligned in its own
+   column) and the shloka text (left-aligned), side by side instead of
+   stacked, to keep the card's vertical footprint small */
+.verse-text-cols {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+  min-width: 0;
 }
 
 /* Verse text flanked by prev/next arrows, like sanskritam.world's reader */
@@ -2567,6 +2598,7 @@ body.header-collapsed .sticky-verse-container {
 .verse-text-sticky {
   flex: 1;
   min-width: 0;
+  text-align: left;
   font-family: var(--font-sanskrit);
   font-size: 1.717rem;
   line-height: 1.3;
@@ -2574,39 +2606,26 @@ body.header-collapsed .sticky-verse-container {
   padding: 0 var(--space-sm);
 }
 
-.shabdaccheda-inline-content {
+/* Shown only when a shloka has more than 2 padas, to keep the sticky card
+   (which stays on screen through the whole reading scroll) from growing tall */
+.verse-text-expand-btn {
+  display: block;
+  margin-top: 0.2rem;
+  background: none;
+  border: none;
+  padding: 0;
   font-family: var(--font-sanskrit);
-  font-size: 1.067rem;
-  color: var(--color-subheading-hero);
-  background: var(--title-card-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: var(--space-sm) var(--space-md);
-  margin: var(--space-sm) auto 0;
-  max-width: 90%;
-  line-height: 1.8;
-}
-
-/* Shabdaccheda Dropdown Button */
-.shabdaccheda-dropdown {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  background: var(--card-background-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  padding: var(--space-sm) var(--space-lg);
-  font-family: var(--font-sanskrit);
-  font-size: 1.067rem;
+  font-size: 0.867rem;
   color: var(--color-subheading-hero);
   cursor: pointer;
-  margin-top: var(--space-sm);
+  text-align: left;
+  opacity: 0.8;
   transition: var(--transition-fast);
 }
 
-.shabdaccheda-dropdown:hover {
-  background: var(--title-card-color);
-  border-color: var(--color-subheading-hero);
+.verse-text-expand-btn:hover {
+  opacity: 1;
+  text-decoration: underline;
 }
 
 /* Commentary Container */
