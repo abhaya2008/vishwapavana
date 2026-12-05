@@ -896,7 +896,11 @@ function CollapsiblePane({ id, title, isOpen, onToggle, hasData, rawText, onSave
 
     const startEdit = (e) => {
         e.stopPropagation();
-        const doEdit = () => { setDraft(rawText || ''); setEditing(true); };
+        const doEdit = () => {
+            setDraft(rawText || '');
+            setEditing(true);
+            if (!isOpen) onToggle();
+        };
         if (onEditRequested) { onEditRequested(doEdit); } else { doEdit(); }
     };
 
@@ -919,19 +923,38 @@ function CollapsiblePane({ id, title, isOpen, onToggle, hasData, rawText, onSave
     return (
         <div id={id} className="mm-pane">
             <button
-                className="mm-pane-header"
-                onClick={onToggle}
+                className={`mm-pane-header${!isOpen ? ' mm-pane-header-collapsed' : ''}`}
+                onClick={editing ? undefined : onToggle}
                 aria-expanded={isOpen}
             >
                 <span className="mm-pane-title">॥ {title} ॥</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span
-                        className="mm-edit-btn"
-                        role="button"
-                        title="Edit"
-                        onClick={startEdit}
-                    >✎</span>
-                    <span className="mm-pane-chevron">{isOpen ? '▲' : '▼'}</span>
+                    {editing ? (
+                        <>
+                            <span
+                                className="mm-pane-header-save"
+                                role="button"
+                                title="Save"
+                                onClick={(e) => { e.stopPropagation(); saveEdit(); }}
+                            >{saving ? 'Saving…' : '✓ Save'}</span>
+                            <span
+                                className="mm-pane-header-cancel"
+                                role="button"
+                                title="Cancel"
+                                onClick={(e) => { e.stopPropagation(); cancelEdit(); }}
+                            >✕</span>
+                        </>
+                    ) : (
+                        <>
+                            <span
+                                className="mm-edit-btn"
+                                role="button"
+                                title="Edit"
+                                onClick={startEdit}
+                            >✎</span>
+                            <span className="mm-pane-chevron">{isOpen ? '▲' : '▼'}</span>
+                        </>
+                    )}
                 </span>
             </button>
             {isOpen && (
@@ -1743,6 +1766,28 @@ export default function VersePage() {
     const avatarnikaRef = useRef(null);
     const commentaryContainerRef = useRef(null);
     const [hiddenPanes, setHiddenPanes] = useState(() => new Set());
+    const [paneStickyTop, setPaneStickyTop] = useState(64);
+
+    // Keep each commentary pane's header pinned just below the sticky verse
+    // card (whose own height/position shifts with header-collapse and the
+    // reading-size control), so edit/save stays reachable on long content.
+    useEffect(() => {
+        const updateOffset = () => {
+            if (verseCardRef.current) {
+                setPaneStickyTop(verseCardRef.current.getBoundingClientRect().bottom);
+            }
+        };
+        updateOffset();
+        window.addEventListener('scroll', updateOffset, { passive: true });
+        window.addEventListener('resize', updateOffset);
+        const ro = new ResizeObserver(updateOffset);
+        if (verseCardRef.current) ro.observe(verseCardRef.current);
+        return () => {
+            window.removeEventListener('scroll', updateOffset);
+            window.removeEventListener('resize', updateOffset);
+            ro.disconnect();
+        };
+    }, [currentVerseIndex, fontPx]);
 
     const requireAuth = useCallback((onSuccess) => {
         if (isAuthed()) { onSuccess(); }
@@ -2377,7 +2422,11 @@ ${wrapper.innerHTML}
                 </div>
 
                 {/* Commentary Section */}
-                <div className="commentary-container" ref={commentaryContainerRef}>
+                <div
+                    className="commentary-container"
+                    ref={commentaryContainerRef}
+                    style={{ '--pane-sticky-top': `${paneStickyTop}px` }}
+                >
                     {!isMahabharata && versePanes.length > 0 ? (
                         /* Standard collapsible panes + right index for all verses */
                         <div className="mm-layout">
