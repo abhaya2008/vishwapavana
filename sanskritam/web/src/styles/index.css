@@ -2696,7 +2696,10 @@ body.header-collapsed .sticky-verse-container {
   font-size: 1.267rem;
   line-height: 1.85;
   color: var(--text-color);
-  text-align: justify;
+  /* Justify stretches inter-word spacing unevenly on lines with long
+     compound words (common in Sanskrit) since browsers can't hyphenate
+     Devanagari — left-align keeps spacing uniform throughout. */
+  text-align: left;
   white-space: pre-wrap;
 }
 
@@ -2713,7 +2716,7 @@ body.header-collapsed .sticky-verse-container {
   font-family: var(--font-sanskrit);
   font-size: 1.267rem;
   color: var(--text-color);
-  text-align: justify;
+  text-align: left;
 }
 
 /* === Pratika (Mula text highlight in Vyakhyana / Commentary) === */
@@ -2799,7 +2802,7 @@ a.ullekha-ref:hover {
 .commentary-text {
   padding: var(--space-md);
   white-space: pre-line;
-  text-align: justify;
+  text-align: left;
   font-size: 1.267rem;
   line-height: 1.9;
 }
@@ -2809,7 +2812,7 @@ a.ullekha-ref:hover {
 }
 
 .rte-output {
-  text-align: justify;
+  text-align: left;
 }
 
 /* Force ALL child elements inside commentary to use identical font metrics,
@@ -3071,7 +3074,7 @@ body.header-collapsed .mm-index {
   font-size: 1.267rem;
   line-height: 1.9;
   color: var(--text-color);
-  text-align: justify;
+  text-align: left;
   white-space: pre-line;
 }
 
