@@ -97,6 +97,22 @@ const MANIMANJARI_PANES = [
 // which is displayed above the shloka instead (see the sticky verse card JSX).
 const DISPLAY_PANES = MANIMANJARI_PANES.filter(p => p.key !== 'avatarnika');
 
+// Text id of तत्त्वम् › हयास्यव्यासः › महाभारततात्पर्यनिर्णयः (see scripts/mbtn-hayasyavyasa.js).
+const MBTN_HAYASYA_TEXT_IDS = [320];
+// Panes follow the JSON schema in public/mbtn.md (padaccheda/anvaya come from the verse row).
+const MBTN_HAYASYA_PANES = [
+    { key: 'padaccheda', title: 'पदच्छेदः', field: 'padaccheda' },
+    { key: 'anvaya', title: 'अन्वयः', field: 'anvaya' },
+    { key: 'kosha', title: 'प्रतिपदार्थः कोशश्च', match: 'प्रतिपदार्थः' },
+    { key: 'vyakhyanam', title: 'व्याख्यानम्', match: 'व्याख्यानम्' },
+    { key: 'tatparyam', title: 'तात्पर्यम्', match: 'तात्पर्यम्' },
+    { key: 'pramanas', title: 'प्रमाणानि', match: 'प्रमाणानि' },
+    { key: 'vyakaranam', title: 'व्याकरणम्', match: 'व्याकरणम्' },
+    { key: 'alankaras', title: 'अलङ्कारः', match: 'अलङ्कारः' },
+    { key: 'chandas', title: 'छन्दः', match: 'छन्दः' },
+    { key: 'kannada_bhavartha', title: 'कन्नड भावार्थः', match: 'कन्नड भावार्थः' },
+];
+
 // ── Bulk-import section map ────────────────────────────────────────────────────
 const BULK_SECTION_MAP = {
     AVATARNIKA:          { key: 'avatarnika',           title: 'अवतरणिका',                     tableType: null },
@@ -1815,8 +1831,13 @@ export default function VersePage() {
         else { setAuthModal({ onSuccess }); }
     }, []);
 
+    // महाभारततात्पर्यनिर्णयः under तत्त्वम् › हयास्यव्यासः (generated per-shloka commentary) uses the
+    // same structured panes as Manimanjari, minus the two Manimanjari-only source commentaries.
+    const isMbtnHayasya = !!(chapter && MBTN_HAYASYA_TEXT_IDS.includes(chapter.text_id));
+
     const isManimanjari = !!(chapter && (
         chapter.text_id === 3 ||
+        isMbtnHayasya ||
         (chapter.text_name && chapter.text_name.indexOf('मणिमञ्जरी') !== -1)
     ));
 
@@ -1827,7 +1848,7 @@ export default function VersePage() {
     // Compute dynamic commentary/analysis panes for any verse (Maya, Prasthanatraya, Manimanjari, etc.)
     const versePanes = useMemo(() => {
         if (!currentVerse) return [];
-        if (isManimanjari) return DISPLAY_PANES;
+        if (isManimanjari) return isMbtnHayasya ? MBTN_HAYASYA_PANES : DISPLAY_PANES;
 
         const list = [];
         // Not needed for Dhatupatha roots — the conjugation panel below covers them.
@@ -1898,7 +1919,7 @@ export default function VersePage() {
             }
         }
         return list;
-    }, [currentVerse, commentaries, isManimanjari]);
+    }, [currentVerse, commentaries, isManimanjari, isMbtnHayasya]);
 
     const togglePane = useCallback((key) => {
         setOpenPanes(prev => ({ ...prev, [key]: prev[key] === false ? true : false }));
@@ -2048,9 +2069,9 @@ export default function VersePage() {
     useEffect(() => {
         if (!isManimanjari) return;
         const next = {};
-        DISPLAY_PANES.forEach(def => { next[def.key] = true; });
+        (isMbtnHayasya ? MBTN_HAYASYA_PANES : DISPLAY_PANES).forEach(def => { next[def.key] = true; });
         setOpenPanes(next);
-    }, [isManimanjari, currentVerseIndex]);
+    }, [isManimanjari, isMbtnHayasya, currentVerseIndex]);
 
     // Scroll to top visibility
     useEffect(() => {
