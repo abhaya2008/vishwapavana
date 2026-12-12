@@ -352,11 +352,146 @@ function saveVerseMap(verseMap) {
     return saved;
 }
 
+// ── Direct generation via Google AI Studio (Gemini API) ───────────────────────
+// Prompt, user template and schema are read verbatim from web/public/manimanjari-hayasya.md.
+// The API key is read from GOOGLE_API_KEY (never stored).
+const SPEC_FILE = path.join(ROOT, 'web/public/manimanjari-hayasya.md');
+const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+
+function loadSpec() {
+    const md = fs.readFileSync(SPEC_FILE, 'utf8');
+    const blocks = [...md.matchAll(/```(\w*)\n([\s\S]*?)```/g)].map((m) => ({ lang: m[1], body: m[2] }));
+    const texts = blocks.filter((b) => b.lang === 'text');
+    const json = blocks.find((b) => b.lang === 'json');
+    if (texts.length < 2 || !json) throw new Error('Could not find system prompt / user template / schema in spec');
+    return { system: texts[0].body.trim(), template: texts[1].body.trim(), schema: JSON.parse(json.body) };
+}
+
+function loadAllVerses() {
+    const all = [];
+    for (const s of SARGA_NAMES) {
+        const chapId = CHAPTER_ID_BASE + s.num;
+        const p = path.join(DATA, 'verses', `${chapId}.json`);
+        if (!fs.existsSync(p)) continue;
+        for (const v of readJson(p)) all.push({ ...v, sarga: s });
+    }
+    return all;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function callGemini(model, spec, userPrompt, key) {
+    const url = `${GEMINI_BASE}/${model}:generateContent`;
+    const body = {
+        systemInstruction: { parts: [{ text: spec.system }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 65536,
+            responseMimeType: 'application/json',
+            responseJsonSchema: spec.schema,
+        },
+    };
+    let lastErr;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+        try {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-goog-api-key': key },
+                body: JSON.stringify(body),
+            });
+            const raw = await res.text();
+            if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}: ${raw.slice(0, 200)}`);
+            if (!res.ok) { const e = new Error(`HTTP ${res.status}: ${raw.slice(0, 400)}`); e.fatal = true; throw e; }
+            const j = JSON.parse(raw);
+            const cand = j.candidates && j.candidates[0];
+            const text = cand && cand.content && cand.content.parts
+                ? cand.content.parts.filter((p) => !p.thought).map((p) => p.text || '').join('')
+                : '';
+            if (!text) throw new Error(`empty response (finishReason=${cand && cand.finishReason})`);
+            return { data: JSON.parse(text), usage: j.usageMetadata || {}, finish: cand.finishReason };
+        } catch (e) {
+            lastErr = e;
+            if (e.fatal) throw e;
+            await sleep(3000 * attempt);
+        }
+    }
+    throw lastErr;
+}
+
+async function generate(opts) {
+    const key = process.env.GOOGLE_API_KEY;
+    if (!key) throw new Error('Set GOOGLE_API_KEY in the environment');
+    const spec = loadSpec();
+    const verses = loadAllVerses();
+    const hasCommentary = (v) => fs.existsSync(path.join(DATA, 'commentary', `${v.id}.json`));
+
+    let targets;
+    if (opts.verses.length) {
+        targets = verses.filter((v) => opts.verses.includes(v.verse_number));
+    } else {
+        targets = verses.filter((v) => !hasCommentary(v) && (!opts.sarga || v.sarga.num === opts.sarga));
+    }
+    if (!opts.force) targets = targets.filter((v) => !hasCommentary(v));
+    if (opts.limit) targets = targets.slice(0, opts.limit);
+    console.log(`model ${opts.model}: ${targets.length} shloka(s) to generate`);
+
+    let ok = 0, failed = [], inTok = 0, outTok = 0;
+    const queue = targets.slice();
+    const worker = async () => {
+    for (let v; (v = queue.shift()); ) {
+        const idx = verses.findIndex((x) => x.id === v.id);
+        const ctxVerse = (x) => `Shloka ${x.verse_number}: ${x.content_sanskrit}`;
+        const prev = verses.slice(Math.max(0, idx - 2), idx).filter((x) => x.sarga.num === v.sarga.num);
+        const next = verses.slice(idx + 1, idx + 2).filter((x) => x.sarga.num === v.sarga.num);
+        const ctx = [
+            `Preceding shloka(s) for continuity:\n${prev.length ? prev.map(ctxVerse).join('\n') : '(none — first shloka of this sarga)'}`,
+            `Following shloka for continuity:\n${next.length ? next.map(ctxVerse).join('\n') : '(none — last shloka of this sarga)'}`,
+        ].join('\n\n');
+        const prompt = spec.template
+            .replace('{{PRECEDING_AND_FOLLOWING_SHLOKAS}}', ctx)
+            .replace('{{SARGA_NAME}}', v.sarga.sanskrit)
+            .replace('{{VERSE_NUMBER}}', v.verse_number)
+            .replace('{{SHLOKA_TEXT}}', v.content_sanskrit);
+
+        const t0 = Date.now();
+        let done = false;
+        for (let attempt = 1; attempt <= 3 && !done; attempt++) {
+            try {
+                const { data, usage, finish } = await callGemini(opts.model, spec, prompt, key);
+                validate(data);
+                saveVerseMap({ [v.id]: data });
+                inTok += usage.promptTokenCount || 0;
+                outTok += (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0);
+                ok++; done = true;
+                console.log(`✓ ${v.verse_number} (${v.id}) ${((Date.now() - t0) / 1000).toFixed(0)}s finish=${finish} in=${usage.promptTokenCount} out=${usage.candidatesTokenCount} thoughts=${usage.thoughtsTokenCount || 0}`);
+            } catch (e) {
+                console.log(`  ! ${v.verse_number} attempt ${attempt}: ${String(e.message).slice(0, 300)}`);
+                if (e.fatal) break;
+            }
+        }
+        if (!done) failed.push(v.verse_number);
+    }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, opts.concurrency) }, worker));
+    console.log(`done: ${ok} ok, ${failed.length} failed${failed.length ? ' [' + failed.join(', ') + ']' : ''}; tokens in=${inTok} out(incl. thoughts)=${outTok}`);
+}
+
 // ── CLI ───────────────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
 const cmd = args[0];
 
-if (cmd === 'setup') {
+if (cmd === 'generate') {
+    const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+    generate({
+        model: flag('--model') || 'models/gemini-4-hydrogen',
+        sarga: flag('--sarga') ? parseInt(flag('--sarga'), 10) : 0,
+        verses: flag('--verses') ? flag('--verses').split(',') : [],
+        limit: flag('--limit') ? parseInt(flag('--limit'), 10) : 0,
+        force: args.includes('--force'),
+        concurrency: flag('--concurrency') ? parseInt(flag('--concurrency'), 10) : 1,
+    }).catch((e) => { console.error('FATAL:', e.message); process.exit(1); });
+} else if (cmd === 'setup') {
     setup(args[1]);
 } else if (cmd === 'save') {
     if (args[1] === '--batch') {
