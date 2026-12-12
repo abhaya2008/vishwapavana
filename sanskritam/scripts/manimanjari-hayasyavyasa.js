@@ -16,7 +16,7 @@ const DEFAULT_SOURCE = path.join(ROOT, 'web/public/manimanjari_hayasya_moola.txt
 
 const CATEGORY_ID = 70; // हयास्यव्यासः under तत्त्वम् (13)
 const TEXT_ID = 321;
-const TEXT_NAME = 'मणिमञ्जरी';
+const TEXT_NAME = 'श्रीमन्मणिमञ्जरी';
 const CHAPTER_ID_BASE = 26603; // sarga N -> chapter_id 26603 + N (26604..26611)
 const VERSE_ID_BASE = 731000000; // sarga S, display_order K -> 731000000 + S*1000 + K
 
@@ -101,14 +101,18 @@ function setup(sourceFile) {
             id: TEXT_ID,
             category_id: CATEGORY_ID,
             name_sanskrit: TEXT_NAME,
-            name_english: 'Manimanjari',
-            description: 'श्रीमन्नारायणपण्डिताचार्यविरचिता श्रीमन्मणिमञ्जरी',
+            name_english: 'Shrimanmanimanjari (Hayasyavyasa)',
+            description: 'श्रीमन्नारायणपण्डिताचार्यविरचिता श्रीमन्मणिमञ्जरी (हयास्यव्याससम्प्रदायव्याख्या)',
             author: 'श्रीमन्नारायणपण्डिताचार्यः',
             display_order: siblings.reduce((m, t) => Math.max(m, t.display_order || 0), 0) + 1,
             has_audio: 0,
         };
         meta.texts.push(text);
         console.log(`+ text ${text.id} ${text.name_sanskrit}`);
+    } else {
+        text.name_sanskrit = TEXT_NAME;
+        text.name_english = 'Shrimanmanimanjari (Hayasyavyasa)';
+        text.description = 'श्रीमन्नारायणपण्डिताचार्यविरचिता श्रीमन्मणिमञ्जरी (हयास्यव्याससम्प्रदायव्याख्या)';
     }
 
     const parsed = parseSource(sourceFile || DEFAULT_SOURCE);
@@ -173,7 +177,7 @@ const cleanKeepNewlines = (s) => String(s || '').split('\n').map((l) => l.trimEn
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function validate(d) {
-    for (const k of ['avataranika', 'padaccheda', 'anvaya', 'tatparyam']) {
+    for (const k of ['avataranika', 'padaccheda', 'anvaya', 'tatparyam', 'kannada_tatparya']) {
         if (typeof d[k] !== 'string' || !d[k].trim()) throw new Error(`field "${k}" missing/empty`);
     }
     for (const k of ['anvayartha', 'shabda_dhatu_samasa', 'sandhi', 'kosha', 'pramanam', 'vistrita_vyakhyanam']) {
@@ -186,6 +190,7 @@ function validate(d) {
         throw new Error('alankara_chandas.chandas missing');
     }
     if (!/[ऀ-ॿ]/.test(d.avataranika)) throw new Error('avataranika contains no Devanagari');
+    if (!/[ಀ-೿]/.test(d.kannada_tatparya)) throw new Error('kannada_tatparya contains no Kannada script');
     const hasKannada = d.anvayartha.some((r) => /[ಀ-೿]/.test(r.kannada_meaning || ''));
     if (!hasKannada) throw new Error('anvayartha contains no Kannada script');
 }
@@ -291,6 +296,9 @@ function toRecords(d) {
 
     // 8. तात्पर्यम् (summary paragraph matching page 4)
     add('तात्पर्यम्', esc(clean(d.tatparyam)));
+
+    // 9. ತಾತ್ಪರ್ಯ (Kannada Tatparya matching page 5)
+    add('ತಾತ್ಪರ್ಯ', esc(cleanKeepNewlines(d.kannada_tatparya)));
 
     return {
         avatarnika: clean(d.avataranika),

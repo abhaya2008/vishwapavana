@@ -6,7 +6,7 @@ Generate structured, traditional Dvaita Vedanta commentary in JSON format for ev
 - **Model:** Antigravity Gemini 4 Hydrogen (`inherit` / `gemini-4-hydrogen`)
 - **Output Format:** Strict JSON matching `responseSchema` below, converted via `scripts/manimanjari-hayasyavyasa.js` into:
   - `verses/{chapter_id}.json` (`avatarnika`, `padaccheda`, `anvaya`)
-  - `commentary/{verse_id}.json` (panes: `अन्वयार्थः`, `शब्द-धातु-समासाः`, `सन्धिः`, `कोशः`, `प्रमाणम्`, `अलङ्कारः छन्दश्च`, `विस्तृतं व्याख्यानम्`, `तात्पर्यम्`)
+  - `commentary/{verse_id}.json` (panes: `अन्वयार्थः`, `शब्द-धातु-समासाः`, `सन्धिः`, `कोशः`, `प्रमाणम्`, `अलङ्कारः छन्दश्च`, `विस्तृतं व्याख्यानम्`, `तात्पर्यम्`, `ತಾತ್ಪರ್ಯ`)
 
 ---
 
@@ -41,7 +41,7 @@ Guidelines for each section:
        - For indeclinables (अव्ययम्): derivation and classification (e.g. "तस्मिन्निति ततः। तद्-शब्दात् सप्तम्यर्थे तसिल्प्रत्ययान्तम् अव्ययम्।").
        - For nominals/pronouns (सुबन्तम्): stem ending, gender, base word, case, and number (e.g. "अकारान्तस्य पुँल्लिङ्गस्य हंस-शब्दस्य प्रथमाविभक्तौ बहुवचनान्तं रूपम्।").
        - For compounds: include the samasa vigraha and compound type in samasa_vigraha (e.g. "परमाश्च ते हंसाश्च परमहंसाः (कर्मधारयः)।").
-       - For finite verbs (तिङन्तम् / धातुः): specify dhatu + meaning, pada, gana, lakara, purusha, vachana (e.g. "वृतुँ वर्तने इति धातोः परस्मैपदिनः णिजन्तात् कर्तरि भूते लङि प्रथमपुरुषे बहुवचनान्तम् अवर्तयन् इति रूपम्॥"), AND populate dhatu_forms with the full 3x3 paradigm for that lakara (प्रथमपुरुषः, मध्यमपुरुषः, उत्तमपुरुषः — 3 forms each). Leave samasa_vigraha and dhatu_forms empty ("") for words where they do not apply.
+       - For finite verbs (तिङन्तम् / धातुः): specify dhatu + meaning, pada, gana, lakara, purusha, vachana (e.g. "वृतुँ वर्तने इति धातोः परस्मैपदिनः णिजन्तात् कर्तरि भूते लङि प्रथमपुरुषे बहुवचनान्तम् अवर्तयन् इति रूपम्॥"), AND populate dhatu_forms with the full 3x3 paradigm for that lakara with explicit purusha labels on 3 lines (e.g. "अवर्तयत्, अवर्तयताम्, अवर्तयन्। प्रथमपुरुषः\nअवर्तयः, अवर्तयतम्, अवर्तयत। मध्यमपुरुषः\nअवर्तयम्, अवर्तयाव, अवर्तयाम। उत्तमपुरुषः"). Leave samasa_vigraha and dhatu_forms empty ("") for words where they do not apply.
 
 6. Sandhi (सन्धिः):
    - List every sandhi in the shloka (including visarga, swara, vyanjana, and consonant-vowel samyoga if notable):
@@ -69,6 +69,9 @@ Guidelines for each section:
 
 11. Tatparyam (तात्पर्यम्):
     - A cohesive, lucid Sanskrit paragraph summarizing the overall purport (सङ्क्षेपतात्पर्यम्) of the shloka — both the historical/kavya episode and the Dvaita Siddhanta teaching.
+
+12. Kannada Tatparya (ತಾತ್ಪರ್ಯ):
+    - Clear, devotional, and philosophically accurate Kannada prose (1–2 paragraphs in proper Unicode Kannada) explaining the full purport of the shloka, its narrative context, and its Tattvavada significance for Kannada readers.
 
 Formatting Rules:
 - Use proper Unicode Devanagari for Sanskrit and proper Unicode Kannada for Kannada meanings.
@@ -103,7 +106,7 @@ Target Shloka:
   "required": [
     "metadata", "avataranika", "padaccheda", "anvaya",
     "anvayartha", "shabda_dhatu_samasa", "sandhi", "kosha",
-    "pramanam", "alankara_chandas", "vistrita_vyakhyanam", "tatparyam"
+    "pramanam", "alankara_chandas", "vistrita_vyakhyanam", "tatparyam", "kannada_tatparya"
   ],
   "properties": {
     "metadata": {
@@ -238,7 +241,8 @@ Target Shloka:
         }
       }
     },
-    "tatparyam": { "type": "string" }
+    "tatparyam": { "type": "string" },
+    "kannada_tatparya": { "type": "string" }
   }
 }
 ```

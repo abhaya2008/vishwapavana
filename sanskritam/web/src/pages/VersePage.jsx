@@ -127,6 +127,7 @@ const MANIMANJARI_HAYASYA_PANES = [
     { key: 'alankara_chandas', title: 'अलङ्कारः छन्दश्च', match: 'अलङ्कारः छन्दश्च' },
     { key: 'vistrita_vyakhyanam', title: 'विस्तृतं व्याख्यानम्', match: 'विस्तृतं व्याख्यानम्' },
     { key: 'tatparyam', title: 'तात्पर्यम्', match: 'तात्पर्यम्' },
+    { key: 'kannada_tatparya', title: 'ತಾತ್ಪರ್ಯ', match: 'ತಾತ್ಪರ್ಯ' },
 ];
 
 // ── Bulk-import section map ────────────────────────────────────────────────────
@@ -1854,8 +1855,7 @@ export default function VersePage() {
     const isManimanjari = !!(chapter && (
         chapter.text_id === 3 ||
         isMbtnHayasya ||
-        isManimanjariHayasya ||
-        (chapter.text_name && chapter.text_name.indexOf('मणिमञ्जरी') !== -1)
+        isManimanjariHayasya
     ));
 
     const activeManimanjariPanes = isMbtnHayasya
