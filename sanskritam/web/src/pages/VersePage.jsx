@@ -113,6 +113,22 @@ const MBTN_HAYASYA_PANES = [
     { key: 'kannada_bhavartha', title: 'कन्नड भावार्थः', match: 'कन्नड भावार्थः' },
 ];
 
+// Text id of तत्त्वम् › हयास्यव्यासः › मणिमञ्जरी (see scripts/manimanjari-hayasyavyasa.js).
+const MANIMANJARI_HAYASYA_TEXT_IDS = [321];
+// Panes follow the श्रीमन्मणिमञ्जरी-व्याख्या structure in public/manimanjari-hayasya.md.
+const MANIMANJARI_HAYASYA_PANES = [
+    { key: 'padaccheda', title: 'पदच्छेदः', field: 'padaccheda' },
+    { key: 'anvaya', title: 'अन्वयः', field: 'anvaya' },
+    { key: 'anvayartha', title: 'अन्वयार्थः', match: 'अन्वयार्थः' },
+    { key: 'shabda_dhatu_samasa', title: 'शब्द-धातु-समासाः', match: 'शब्द-धातु-समासाः' },
+    { key: 'sandhi', title: 'सन्धिः', match: 'सन्धिः' },
+    { key: 'kosha', title: 'कोशः', match: 'कोशः' },
+    { key: 'pramanam', title: 'प्रमाणम्', match: 'प्रमाणम्' },
+    { key: 'alankara_chandas', title: 'अलङ्कारः छन्दश्च', match: 'अलङ्कारः छन्दश्च' },
+    { key: 'vistrita_vyakhyanam', title: 'विस्तृतं व्याख्यानम्', match: 'विस्तृतं व्याख्यानम्' },
+    { key: 'tatparyam', title: 'तात्पर्यम्', match: 'तात्पर्यम्' },
+];
+
 // ── Bulk-import section map ────────────────────────────────────────────────────
 const BULK_SECTION_MAP = {
     AVATARNIKA:          { key: 'avatarnika',           title: 'अवतरणिका',                     tableType: null },
@@ -1831,15 +1847,22 @@ export default function VersePage() {
         else { setAuthModal({ onSuccess }); }
     }, []);
 
-    // महाभारततात्पर्यनिर्णयः under तत्त्वम् › हयास्यव्यासः (generated per-shloka commentary) uses the
-    // same structured panes as Manimanjari, minus the two Manimanjari-only source commentaries.
+    // महाभारततात्पर्यनिर्णयः and मणिमञ्जरी under तत्त्वम् › हयास्यव्यासः use dedicated structured panes.
     const isMbtnHayasya = !!(chapter && MBTN_HAYASYA_TEXT_IDS.includes(chapter.text_id));
+    const isManimanjariHayasya = !!(chapter && MANIMANJARI_HAYASYA_TEXT_IDS.includes(chapter.text_id));
 
     const isManimanjari = !!(chapter && (
         chapter.text_id === 3 ||
         isMbtnHayasya ||
+        isManimanjariHayasya ||
         (chapter.text_name && chapter.text_name.indexOf('मणिमञ्जरी') !== -1)
     ));
+
+    const activeManimanjariPanes = isMbtnHayasya
+        ? MBTN_HAYASYA_PANES
+        : isManimanjariHayasya
+        ? MANIMANJARI_HAYASYA_PANES
+        : DISPLAY_PANES;
 
     const isMahabharata = !!(chapter && (chapter.text_id === 4 || chapter.text_id === 5));
 
@@ -1848,7 +1871,7 @@ export default function VersePage() {
     // Compute dynamic commentary/analysis panes for any verse (Maya, Prasthanatraya, Manimanjari, etc.)
     const versePanes = useMemo(() => {
         if (!currentVerse) return [];
-        if (isManimanjari) return isMbtnHayasya ? MBTN_HAYASYA_PANES : DISPLAY_PANES;
+        if (isManimanjari) return activeManimanjariPanes;
 
         const list = [];
         // Not needed for Dhatupatha roots — the conjugation panel below covers them.
@@ -1919,7 +1942,7 @@ export default function VersePage() {
             }
         }
         return list;
-    }, [currentVerse, commentaries, isManimanjari, isMbtnHayasya]);
+    }, [currentVerse, commentaries, isManimanjari, activeManimanjariPanes]);
 
     const togglePane = useCallback((key) => {
         setOpenPanes(prev => ({ ...prev, [key]: prev[key] === false ? true : false }));
@@ -2069,9 +2092,9 @@ export default function VersePage() {
     useEffect(() => {
         if (!isManimanjari) return;
         const next = {};
-        (isMbtnHayasya ? MBTN_HAYASYA_PANES : DISPLAY_PANES).forEach(def => { next[def.key] = true; });
+        activeManimanjariPanes.forEach(def => { next[def.key] = true; });
         setOpenPanes(next);
-    }, [isManimanjari, isMbtnHayasya, currentVerseIndex]);
+    }, [isManimanjari, activeManimanjariPanes, currentVerseIndex]);
 
     // Scroll to top visibility
     useEffect(() => {
