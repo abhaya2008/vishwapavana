@@ -39,11 +39,20 @@ const DEFAULT_SOURCE = path.join(ROOT, 'web/public/महाभारतता�
 const TATTVAM_CATEGORY_ID = 13;
 const CATEGORY_NAME = 'हयास्यव्यासः';
 const TEXT_NAME = 'महाभारततात्पर्यनिर्णयः';
-const CHAPTER_NAME = 'प्रथमोऽध्यायः';
-const VERSE_ID_BASE = 730000000; // verse ids = base + shloka number
 const DEFAULT_MODEL = 'google/gemini-4-neon';
 const SOURCE_TEXT = 'महाभारततात्पर्यनिर्णयः';
-const CHAPTER_INFO = 'प्रथमोऽध्यायः';
+
+const ADHYAYA_CONFIG = {
+    1: { chapterName: 'प्रथमोऽध्यायः', english: 'Adhyaya 1', verseIdBase: 730000000, source: path.join(ROOT, 'web/public/महाभारततात्पर्यनिर्णयः') },
+    2: { chapterName: 'द्वितीयोऽध्यायः', english: 'Adhyaya 2', verseIdBase: 730002000, source: path.join(ROOT, 'web/public/mbtn-adhyaya2.txt') },
+};
+
+function getAdhyayaCfg(args) {
+    const num = +(args.adhyaya || 1);
+    const cfg = ADHYAYA_CONFIG[num];
+    if (!cfg) throw new Error(`Unsupported --adhyaya ${num}`);
+    return { num, ...cfg };
+}
 
 // ── tiny helpers ──────────────────────────────────────────────────────────────
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -96,24 +105,28 @@ function parseSource(file) {
     const tail = body.slice(last).replace(/[\s\\]+/g, '');
     if (tail) throw new Error(`Unparsed trailing text after last verse: "${tail.slice(0, 40)}"`);
     verses.forEach((v, i) => {
-        if (v.number !== i + 1) throw new Error(`Verse numbering broke at index ${i}: expected ${i + 1}, got ${v.number}`);
-        if (!v.text) throw new Error(`Verse ${v.number} is empty`);
+        if (!v.text) throw new Error(`Verse ${i + 1} is empty`);
+        if (v.number !== i + 1) {
+            console.warn(`note: verse ${i + 1} had source marker ॥${v.number}॥ (normalized to ${i + 1})`);
+            v.number = i + 1;
+        }
     });
     return verses;
 }
 
 // ── setup: meta.json + verses file ────────────────────────────────────────────
-function locate(meta) {
+function locate(meta, chapterName) {
     const category = meta.categories.find((c) => c.parent_id === TATTVAM_CATEGORY_ID && c.name_sanskrit === CATEGORY_NAME);
     const text = category && meta.texts.find((t) => t.category_id === category.id && t.name_sanskrit === TEXT_NAME);
-    const chapter = text && meta.chapters.find((c) => c.text_id === text.id && c.name_sanskrit === CHAPTER_NAME);
+    const chapter = text && meta.chapters.find((c) => c.text_id === text.id && c.name_sanskrit === chapterName);
     return { category, text, chapter };
 }
 
 function setup(args) {
+    const cfg = getAdhyayaCfg(args);
     const metaPath = path.join(DATA, 'meta.json');
     const meta = readJson(metaPath);
-    let { category, text, chapter } = locate(meta);
+    let { category, text, chapter } = locate(meta, cfg.chapterName);
     const maxId = (arr) => arr.reduce((m, x) => Math.max(m, x.id), 0);
 
     if (!category) {
@@ -148,26 +161,26 @@ function setup(args) {
         chapter = {
             id: maxId(meta.chapters) + 1,
             text_id: text.id,
-            name_sanskrit: CHAPTER_NAME,
-            name_english: 'Adhyaya 1',
-            chapter_number: 1,
-            display_order: 1,
+            name_sanskrit: cfg.chapterName,
+            name_english: cfg.english,
+            chapter_number: cfg.num,
+            display_order: cfg.num,
         };
         meta.chapters.push(chapter);
-        console.log(`+ chapter ${chapter.id} ${CHAPTER_NAME}`);
+        console.log(`+ chapter ${chapter.id} ${cfg.chapterName}`);
     }
     writeJson(metaPath, meta);
 
     const versesPath = path.join(DATA, 'verses', `${chapter.id}.json`);
     const existing = fs.existsSync(versesPath) ? readJson(versesPath) : [];
     const byNum = new Map(existing.map((v) => [v.verse_number, v]));
-    const parsed = parseSource(args.source || DEFAULT_SOURCE);
+    const parsed = parseSource(args.source || cfg.source);
     const rows = parsed.map((p) => {
         const old = byNum.get(String(p.number));
         return old
             ? { ...old, content_sanskrit: `${p.text}॥ ${devaDigits(p.number)}॥` } // refresh text, keep generated fields
             : {
-                id: VERSE_ID_BASE + p.number,
+                id: cfg.verseIdBase + p.number,
                 chapter_id: chapter.id,
                 verse_number: String(p.number),
                 content_sanskrit: `${p.text}॥ ${devaDigits(p.number)}॥`,
@@ -232,11 +245,11 @@ Formatting Rules:
 - Output clean plain text inside JSON string values without unnecessary markdown wrappers.`;
 
 // User prompt — section 3 of mbtn.md with the placeholders filled in.
-function buildUserPrompt(verse) {
+function buildUserPrompt(verse, chapterInfo) {
     return `Analyze the following shloka and generate the complete structured commentary:
 
 Source Text: ${SOURCE_TEXT}
-Chapter/Section: ${CHAPTER_INFO}
+Chapter/Section: ${chapterInfo}
 Shloka:
 ${stripMarker(verse.content_sanskrit)}`;
 }
@@ -395,11 +408,12 @@ async function saveShloka(verses, versesPath, idx, data) {
     console.log(`[${verse.verse_number}] saved → commentary/${verse.id}.json (${rec.commentaries.length} panes)`);
 }
 
-function loadChapter() {
-    const { chapter } = locate(readJson(path.join(DATA, 'meta.json')));
+function loadChapter(args) {
+    const cfg = getAdhyayaCfg(args || {});
+    const { chapter } = locate(readJson(path.join(DATA, 'meta.json')), cfg.chapterName);
     if (!chapter) throw new Error('Run "setup" first.');
     const versesPath = path.join(DATA, 'verses', `${chapter.id}.json`);
-    return { versesPath, verses: readJson(versesPath) };
+    return { cfg, versesPath, verses: readJson(versesPath) };
 }
 
 function needKey() {
@@ -412,7 +426,7 @@ function needKey() {
 async function collect(args, key) {
     const apiKey = key || needKey();
     if (!args.batch) throw new Error('collect needs --batch <id>');
-    const { versesPath, verses } = loadChapter();
+    const { versesPath, verses } = loadChapter(args);
     const b = await waitForBatch(apiKey, args.batch);
     if (b.status !== 'completed') throw new Error(`batch ended as ${b.status}: ${JSON.stringify(b.error)}`);
     let results = b.results;
@@ -442,7 +456,7 @@ async function generate(args) {
     let model = args.model || process.env.OPENROUTER_MODEL || DEFAULT_MODEL;
     const batchMode = /:batch$/.test(model) && !args.sync;
     model = model.replace(/:batch$/, ''); // the Batches API takes the plain slug
-    const { versesPath, verses } = loadChapter();
+    const { cfg, versesPath, verses } = loadChapter(args);
     const total = verses.length;
     const list = args.all ? verses.map((v) => +v.verse_number) : parseVerseSelection(args.verses || '', total);
     if (!list.length) throw new Error('Nothing selected: pass --verses 1,2 or --all');
@@ -452,7 +466,7 @@ async function generate(args) {
         const idx = verses.findIndex((v) => +v.verse_number === n);
         const verse = verses[idx];
         if (fs.existsSync(path.join(DATA, 'commentary', `${verse.id}.json`)) && !args.force) { console.log(`[${n}] already has commentary — skipped (use --force)`); continue; }
-        items.push({ n, idx, user: buildUserPrompt(verse) });
+        items.push({ n, idx, user: buildUserPrompt(verse, cfg.chapterName) });
     }
     if (!items.length) return console.log('nothing to do');
     console.log(`model: ${model}${batchMode ? ' (batch)' : ' (sync)'} · shlokas: ${items.map((i) => i.n).join(', ')}\n`);
@@ -490,6 +504,21 @@ async function generate(args) {
     console.log(`\ndone: ${done} generated`);
 }
 
+async function saveBatchCmd(args) {
+    if (!args.batch) throw new Error('save needs --batch <json_file>');
+    const { versesPath, verses } = loadChapter(args);
+    const batchMap = readJson(args.batch);
+    let saved = 0;
+    for (const [numStr, data] of Object.entries(batchMap)) {
+        const idx = verses.findIndex((v) => String(v.verse_number) === String(numStr));
+        if (idx === -1) throw new Error(`Verse ${numStr} not found`);
+        validate(data);
+        await saveShloka(verses, versesPath, idx, data);
+        saved++;
+    }
+    console.log(`saved ${saved} shloka(s).`);
+}
+
 // ── main ──────────────────────────────────────────────────────────────────────
 (async () => {
     const args = parseArgs(process.argv.slice(2));
@@ -497,5 +526,6 @@ async function generate(args) {
     if (cmd === 'setup') return setup(args);
     if (cmd === 'generate') return generate(args);
     if (cmd === 'collect') return collect(args);
-    console.log('usage: node scripts/mbtn-hayasyavyasa.js setup | generate [--verses 1,2 | --all] [--force] [--model slug]');
+    if (cmd === 'save') return saveBatchCmd(args);
+    console.log('usage: node scripts/mbtn-hayasyavyasa.js setup|generate|collect|save [--adhyaya 1|2] ...');
 })().catch((e) => { console.error(`error: ${e.message}`); process.exit(1); });
