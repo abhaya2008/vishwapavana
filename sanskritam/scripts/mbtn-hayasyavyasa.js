@@ -45,6 +45,13 @@ const SOURCE_TEXT = 'महाभारततात्पर्यनिर्�
 const ADHYAYA_CONFIG = {
     1: { chapterName: 'प्रथमोऽध्यायः', english: 'Adhyaya 1', verseIdBase: 730000000, source: path.join(ROOT, 'web/public/महाभारततात्पर्यनिर्णयः') },
     2: { chapterName: 'द्वितीयोऽध्यायः', english: 'Adhyaya 2', verseIdBase: 730002000, source: path.join(ROOT, 'web/public/mbtn-adhyaya2.txt') },
+    3: { chapterName: 'तृतीयोऽध्यायः', english: 'Adhyaya 3', verseIdBase: 730003000, source: path.join(ROOT, 'web/public/mbtn-adhyaya3.txt') },
+    4: { chapterName: 'चतुर्थोऽध्यायः', english: 'Adhyaya 4', verseIdBase: 730004000, source: path.join(ROOT, 'web/public/mbtn-adhyaya4.txt') },
+    5: { chapterName: 'पञ्चमोऽध्यायः', english: 'Adhyaya 5', verseIdBase: 730005000, source: path.join(ROOT, 'web/public/mbtn-adhyaya5.txt') },
+    6: { chapterName: 'षष्ठोऽध्यायः', english: 'Adhyaya 6', verseIdBase: 730006000, source: path.join(ROOT, 'web/public/mbtn-adhyaya6.txt') },
+    7: { chapterName: 'सप्तमोऽध्यायः', english: 'Adhyaya 7', verseIdBase: 730007000, source: path.join(ROOT, 'web/public/mbtn-adhyaya7.txt') },
+    8: { chapterName: 'अष्टमोऽध्यायः', english: 'Adhyaya 8', verseIdBase: 730008000, source: path.join(ROOT, 'web/public/mbtn-adhyaya8.txt') },
+    9: { chapterName: 'नवमोऽध्यायः', english: 'Adhyaya 9', verseIdBase: 730009000, source: path.join(ROOT, 'web/public/mbtn-adhyaya9.txt') },
 };
 
 function getAdhyayaCfg(args) {
