@@ -15,8 +15,11 @@ const DEVA_MATRA = '[\\u093E-\\u094C\\u0955-\\u0957\\u0962\\u0963]';
 const DEVA_MODIFIER = '[\\u0901-\\u0903\\u093C\\u093D]';
 const DEVA_VIRAMA = '\\u094D';
 
+// The final alternative keeps a word-final virama (halant) attached to its
+// consonant (e.g. the म् of "…तम्"). Without it the regex skipped that virama
+// entirely, so join() silently dropped it from the rendered text.
 const AKSHARA_RE = new RegExp(
-    `(?:${DEVA_CONSONANT}${DEVA_VIRAMA})*(?:${DEVA_CONSONANT}|${DEVA_INDEP_VOWEL})${DEVA_MATRA}?${DEVA_MODIFIER}*`,
+    `(?:${DEVA_CONSONANT}${DEVA_VIRAMA})*(?:${DEVA_CONSONANT}|${DEVA_INDEP_VOWEL})(?:${DEVA_VIRAMA}|${DEVA_MATRA}?${DEVA_MODIFIER}*)`,
     'g'
 );
 
@@ -28,13 +31,25 @@ const DEVA_WORD_RE = /[ऀ-ह़-्ॕ-ॣ]+/g;
 // hyphenating it would just add noise for no benefit.
 const MIN_HYPHENATE_LENGTH = 10;
 
+const DEVA_VIRAMA_CHAR = '\u094D';
 const SOFT_HYPHEN = '­';
 
 function hyphenateWord(word) {
     if (word.length < MIN_HYPHENATE_LENGTH) return word;
     const aksharas = word.match(AKSHARA_RE);
     if (!aksharas || aksharas.length < 2) return word;
-    return aksharas.join(SOFT_HYPHEN);
+    // Never break before a final bare consonant+virama (a lone "म्" on the
+    // next line looks broken) — fold it into the previous akshara.
+    const last = aksharas[aksharas.length - 1];
+    if (last.endsWith(DEVA_VIRAMA_CHAR) && aksharas.length > 2) {
+        aksharas.pop();
+        aksharas[aksharas.length - 1] += last;
+    }
+    const joined = aksharas.join(SOFT_HYPHEN);
+    // Safety net: hyphenation must never alter the visible text. If any
+    // character was dropped by the segmentation, leave the word untouched.
+    if (joined.split(SOFT_HYPHEN).join('') !== word) return word;
+    return joined;
 }
 
 export function hyphenateDevanagariText(text) {

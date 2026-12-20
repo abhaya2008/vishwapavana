@@ -114,7 +114,7 @@ const MBTN_HAYASYA_PANES = [
 ];
 
 // Text id of तत्त्वम् › हयास्यव्यासः › मणिमञ्जरी (see scripts/manimanjari-hayasyavyasa.js).
-const MANIMANJARI_HAYASYA_TEXT_IDS = [321];
+const MANIMANJARI_HAYASYA_TEXT_IDS = [321, 322]; // 322 = the "AI" reference copy under हयास्यव्यासः › AI
 // Panes follow the श्रीमन्मणिमञ्जरी-व्याख्या structure in public/manimanjari-hayasya.md.
 const MANIMANJARI_HAYASYA_PANES = [
     { key: 'padaccheda', title: 'पदच्छेदः', field: 'padaccheda' },
