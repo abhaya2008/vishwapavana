@@ -2359,13 +2359,7 @@ ${wrapper.innerHTML}
                     <div className="avatarnika-wrapper" ref={avatarnikaRef}>
                         {editingAvatarnika ? (
                             <div className="shloka-edit-wrap avatarnika-edit-wrap">
-                                <textarea
-                                    className="shloka-edit-textarea"
-                                    value={avatarnikaDraft}
-                                    onChange={e => setAvatarnikaDraft(e.target.value)}
-                                    rows={3}
-                                    placeholder="अवतरणिका…"
-                                />
+                                <SmartEditor rawValue={avatarnikaDraft} onDraftChange={setAvatarnikaDraft} />
                                 <div className="shloka-edit-actions">
                                     <button className="mm-editor-save" onClick={saveAvatarnika} disabled={savingAvatarnika}>
                                         {savingAvatarnika ? 'Saving…' : 'Save'}
@@ -2375,7 +2369,13 @@ ${wrapper.innerHTML}
                             </div>
                         ) : currentVerse.avatarnika ? (
                             <div className="avatarnika-block">
-                                <span className="avatarnika-label">अवतरणिका —</span> {currentVerse.avatarnika}
+                                <span className="avatarnika-label">अवतरणिका —</span>{' '}
+                                {HTML_TAG_RE.test(currentVerse.avatarnika) ? (
+                                    <span
+                                        className="rte-output"
+                                        dangerouslySetInnerHTML={{ __html: resolveRichText(currentVerse.avatarnika) }}
+                                    />
+                                ) : currentVerse.avatarnika}
                                 <button
                                     className="shloka-edit-btn"
                                     title="Edit अवतरणिका"
