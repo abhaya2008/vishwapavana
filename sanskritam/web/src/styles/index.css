@@ -3148,6 +3148,16 @@ body.header-collapsed .mm-index {
   margin-bottom: 0.3rem;
 }
 
+/* अवतरणिका sits above the sticky verse card, outside the commentary-pane
+   structure the toolbar's sticky offset (--pane-sticky-top/--pane-header-height)
+   is tuned for — without a pane header below it, that offset falls back to a
+   stale default here and the toolbar sticks mid-page, overlapping the text
+   scrolling past underneath it. Its own editor box is short enough that a
+   sticky toolbar adds nothing anyway, so it's turned off for this one case. */
+.avatarnika-edit-wrap .rte-toolbar {
+  position: static;
+}
+
 /* Shloka edit button (top-right of sticky verse card) */
 .shloka-edit-btn {
   position: absolute;
