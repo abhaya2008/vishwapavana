@@ -125,6 +125,9 @@ const MANIMANJARI_HAYASYA_PANES = [
     { key: 'kosha', title: 'कोशः', match: 'कोशः' },
     { key: 'pramanam', title: 'प्रमाणम्', match: 'प्रमाणम्' },
     { key: 'alankara_chandas', title: 'अलङ्कारः छन्दश्च', match: 'अलङ्कारः छन्दश्च' },
+    // Carried over from the साहित्यम् › मणिमञ्जरी copy of this same text (see MANIMANJARI_PANES).
+    { key: 'sanskrit_vyakhyana', title: 'मणिमञ्जरी-प्रकाशः', match: ['संस्कृत व्याख्यान', 'मणिमञ्जरी-प्रकाशः'] },
+    { key: 'gudaprakashika', title: 'श्रीमच्छलारि गूडप्रकाशिका', match: 'गूडप्रकाशिका' },
     { key: 'vistrita_vyakhyanam', title: 'विस्तृतं व्याख्यानम्', match: 'विस्तृतं व्याख्यानम्' },
     { key: 'tatparyam', title: 'तात्पर्यम्', match: 'तात्पर्यम्' },
     { key: 'kannada_tatparya', title: 'ತಾತ್ಪರ್ಯ', match: 'ತಾತ್ಪರ್ಯ' },
