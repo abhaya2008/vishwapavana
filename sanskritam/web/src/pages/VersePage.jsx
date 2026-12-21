@@ -82,7 +82,10 @@ const MANIMANJARI_PANES = [
     { key: 'anvaya', title: 'अन्वयः', field: 'anvaya' },
     { key: 'anvayartha', title: 'अन्वयार्थः', match: 'अन्वयार्थ' },
     { key: 'sanskrit_vyakhyana', title: 'मणिमञ्जरी-प्रकाशः', match: ['संस्कृत व्याख्यान', 'मणिमञ्जरी-प्रकाशः'] },
-    { key: 'gudaprakashika', title: 'श्रीमच्छलारि गूडप्रकाशिका', match: 'गूडप्रकाशिका' },
+    // Renamed from श्रीमच्छलारि गूडप्रकाशिका — match keeps the old title too, so
+    // existing data saved under it still resolves to this pane (see the note
+    // on sanskrit_vyakhyana's match array above for why this is necessary).
+    { key: 'gudaprakashika', title: 'गूडभावप्रकाशिका', match: ['गूडप्रकाशिका', 'गूडभावप्रकाशिका'] },
     { key: 'shabda', title: 'शब्दः', match: 'शब्द' },
     { key: 'samasa', title: 'समासः', match: 'समास' },
     { key: 'sandhi', title: 'सन्धिः', match: 'सन्धि' },
@@ -127,7 +130,7 @@ const MANIMANJARI_HAYASYA_PANES = [
     { key: 'alankara_chandas', title: 'अलङ्कारः छन्दश्च', match: 'अलङ्कारः छन्दश्च' },
     // Carried over from the साहित्यम् › मणिमञ्जरी copy of this same text (see MANIMANJARI_PANES).
     { key: 'sanskrit_vyakhyana', title: 'मणिमञ्जरी-प्रकाशः', match: ['संस्कृत व्याख्यान', 'मणिमञ्जरी-प्रकाशः'] },
-    { key: 'gudaprakashika', title: 'श्रीमच्छलारि गूडप्रकाशिका', match: 'गूडप्रकाशिका' },
+    { key: 'gudaprakashika', title: 'गूडभावप्रकाशिका', match: ['गूडप्रकाशिका', 'गूडभावप्रकाशिका'] },
     { key: 'vistrita_vyakhyanam', title: 'विस्तृतं व्याख्यानम्', match: 'विस्तृतं व्याख्यानम्' },
     { key: 'tatparyam', title: 'तात्पर्यम्', match: 'तात्पर्यम्' },
     { key: 'kannada_tatparya', title: 'ತಾತ್ಪರ್ಯ', match: 'ತಾತ್ಪರ್ಯ' },
@@ -140,7 +143,7 @@ const BULK_SECTION_MAP = {
     ANVAYA:              { key: 'anvaya',               title: 'अन्वयः',                        tableType: null },
     ANVAYARTHA:          { key: 'anvayartha',           title: 'अन्वयार्थः',                    tableType: 'word_meanings' },
     SANSKRIT_VYAKHYANA:  { key: 'sanskrit_vyakhyana',  title: 'मणिमञ्जरी-प्रकाशः',           tableType: null },
-    GUDAPRAKASHIKA:      { key: 'gudaprakashika',       title: 'श्रीमच्छलारि गूडप्रकाशिका',   tableType: null },
+    GUDAPRAKASHIKA:      { key: 'gudaprakashika',       title: 'गूडभावप्रकाशिका',              tableType: null },
     SHABDA:              { key: 'shabda',               title: 'शब्दः',                         tableType: 'shabda_analysis' },
     SAMASA:              { key: 'samasa',               title: 'समासः',                         tableType: 'samasa' },
     SANDHI:              { key: 'sandhi',               title: 'सन्धिः',                        tableType: 'sandhi' },
