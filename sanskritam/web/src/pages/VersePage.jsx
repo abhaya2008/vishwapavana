@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useDatabase, IS_STATIC, resolveUllekhaLinks, resolveAshtadhyayiRefs } from '../db/database';
 import { generateLakaraForms, generateKrutForms, LAKARA_ENUM, KRUT_ENUM, UPASARGA_LIST } from '../utils/dhatuEngine';
-import { hyphenateDevanagariText, hyphenateDevanagariHtml } from '../utils/devanagariHyphenate';
+import { hyphenateDevanagariText, hyphenateDevanagariHtml, stripSoftHyphens, installSoftHyphenCopyFix } from '../utils/devanagariHyphenate';
 
 // Reading-size control (A-/A+): scales the document root's font-size, since the
 // whole stylesheet is built on rem units — restored to the default on unmount
@@ -2309,7 +2309,9 @@ ${wrapper.innerHTML}
 </body>
 </html>`;
 
-        const blob = new Blob(['﻿', html], { type: 'application/msword' });
+        // The on-screen DOM carries invisible soft hyphens (see utils/devanagariHyphenate.js);
+        // Word shows them as real "-" marks, so they must not reach the exported file.
+        const blob = new Blob(['﻿', stripSoftHyphens(html)], { type: 'application/msword' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2319,6 +2321,9 @@ ${wrapper.innerHTML}
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
     };
+
+    // Copying from the page must give the real text, not the soft-hyphenated render text.
+    useEffect(() => installSoftHyphenCopyFix(), []);
 
     // Keyboard navigation — ignored while typing (textarea/input/contentEditable),
     // so moving the cursor with arrow keys while editing doesn't jump verses.

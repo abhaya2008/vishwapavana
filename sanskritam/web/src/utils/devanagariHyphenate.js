@@ -64,3 +64,33 @@ export function hyphenateDevanagariHtml(html) {
         tag ? tag : hyphenateDevanagariText(plain)
     );
 }
+
+// ── Keeping the soft hyphens out of anything that leaves the page ──────────────
+// The soft hyphens above exist only so the browser can wrap long compounds.
+// Anything copied out of the page or exported (Word, clipboard) must carry the
+// real text instead: Word and most other apps render an inserted soft hyphen
+// as a visible "-" (and it breaks Devanagari conjunct shaping), which turned
+// pasted/exported Sanskrit into "य-त्या-श्र-मो-चि-ता-चा-रः".
+const SOFT_HYPHEN_RE = /\u00AD|&shy;|&#173;|&#xAD;/gi;
+
+export function stripSoftHyphens(str) {
+    return String(str == null ? '' : str).replace(SOFT_HYPHEN_RE, '');
+}
+
+// Installs a document-level `copy` handler that puts soft-hyphen-free text on
+// the clipboard. Returns a function that removes the handler.
+export function installSoftHyphenCopyFix() {
+    const onCopy = (e) => {
+        const sel = window.getSelection && window.getSelection();
+        if (!sel || sel.isCollapsed || !e.clipboardData) return;
+        const plain = sel.toString();
+        if (plain.indexOf('\u00AD') === -1) return; // nothing to clean — keep native copy
+        const box = document.createElement('div');
+        for (let i = 0; i < sel.rangeCount; i++) box.appendChild(sel.getRangeAt(i).cloneContents());
+        e.clipboardData.setData('text/plain', stripSoftHyphens(plain));
+        e.clipboardData.setData('text/html', stripSoftHyphens(box.innerHTML));
+        e.preventDefault();
+    };
+    document.addEventListener('copy', onCopy);
+    return () => document.removeEventListener('copy', onCopy);
+}
